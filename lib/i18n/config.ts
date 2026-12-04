@@ -31,11 +31,3 @@ export function switchLocalePath(pathname: string, lang: Locale): string {
   }
   return localizeHref(lang, pathname);
 }
-
-// hreflang alternates for a locale-less path, used in page metadata
-export function languageAlternates(path: string) {
-  const suffix = path === "/" ? "" : path;
-  return {
-    languages: Object.fromEntries(locales.map((l) => [l, `/${l}${suffix}`])),
-  };
-}

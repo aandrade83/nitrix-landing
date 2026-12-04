@@ -9,7 +9,7 @@ const content = {
       { label: "Investors", href: "/investors" },
       { label: "About", href: "/about" },
       { label: "Blog", href: "/blog" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact", href: "mailto:management@nitricx.com" },
     ],
     home: "NitricX home",
     rights: "All rights reserved.",
@@ -21,12 +21,15 @@ const content = {
       { label: "Inversionistas", href: "/investors" },
       { label: "Nosotros", href: "/about" },
       { label: "Blog", href: "/blog" },
-      { label: "Contacto", href: "/contact" },
+      { label: "Contacto", href: "mailto:management@nitricx.com" },
     ],
     home: "Inicio de NitricX",
     rights: "Todos los derechos reservados.",
   },
 };
+
+const linkClass =
+  "text-xs tracking-wide text-zinc-600 hover:text-zinc-400 transition-colors duration-200 uppercase";
 
 export default function Footer({ lang }: { lang: Locale }) {
   const year = new Date().getFullYear();
@@ -52,12 +55,16 @@ export default function Footer({ lang }: { lang: Locale }) {
           <ul className="flex flex-wrap justify-center gap-6" role="list">
             {t.links.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={localizeHref(lang, link.href)}
-                  className="text-xs tracking-wide text-zinc-600 hover:text-zinc-400 transition-colors duration-200 uppercase"
-                >
-                  {link.label}
-                </Link>
+                {link.href.startsWith("mailto:") ? (
+                  // Public contact address, already published on the Investors page
+                  <a href={link.href} className={linkClass}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={localizeHref(lang, link.href)} className={linkClass}>
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

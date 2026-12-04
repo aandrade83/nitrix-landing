@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { reveal } from "@/components/ui/reveal";
 
 const content = {
   en: {
@@ -48,34 +48,28 @@ export default function InvestorsHero() {
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 w-full">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-eyebrow flex items-center gap-3 mb-6">
+        <div style={reveal({ y: 20, duration: 0.6 })} className="reveal-up text-eyebrow flex items-center gap-3 mb-6">
           <span className="w-8 h-px bg-crimson" /> {t.eyebrow}
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-          className="text-display text-6xl md:text-8xl lg:text-[8vw] max-w-5xl"
+        <h1
+          style={reveal({ y: 30, duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] })}
+          className="reveal-up text-display text-6xl md:text-8xl lg:text-[8vw] max-w-5xl"
         >
           {t.titleA}<br />
           <span className="metallic">{t.titleB}</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-          className="mt-8 max-w-2xl text-white/60 text-lg leading-relaxed"
+        <p
+          style={reveal({ y: 20, duration: 0.8, delay: 0.35 })}
+          className="reveal-up mt-8 max-w-2xl text-white/60 text-lg leading-relaxed"
         >
           {t.body}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8"
+        <div
+          style={reveal({ y: 0, duration: 0.8, delay: 0.6 })}
+          className="reveal-up mt-12 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
           {t.stats.map((stat) => (
             <div key={stat.value} className="border-l border-white/10 pl-6">
@@ -83,7 +77,7 @@ export default function InvestorsHero() {
               <div className="text-xs tracking-widest text-white/40 uppercase mt-1">{stat.label}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

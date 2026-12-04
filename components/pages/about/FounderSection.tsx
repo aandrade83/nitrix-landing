@@ -71,7 +71,7 @@ export default function FounderSection({ lang }: { lang: Locale }) {
             />
             <div className="relative aspect-[3/4] max-w-sm mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-white/10">
               <Image
-                src="/images/ceo.png"
+                src="/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
                 alt={t.photoAlt}
                 fill
                 sizes="(max-width: 1024px) 384px, 50vw"

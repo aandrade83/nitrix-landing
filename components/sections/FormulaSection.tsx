@@ -61,7 +61,7 @@ export default function FormulaSection() {
         <motion.div style={{ y: yCan, rotate }} className="lg:col-span-5 flex justify-center relative">
           <div className="relative can-shadow animate-floatY">
             <Image
-              src="/images/plants.png"
+              src="/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png"
               alt={t.plantsAlt}
               width={1187}
               height={1325}

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { reveal } from "@/components/ui/reveal";
 
 const content = {
   en: {
@@ -52,6 +53,8 @@ export default function Hero() {
         loop
         playsInline
         preload="auto"
+        // First frame of the video: shown until playback starts, so the hero is never empty
+        poster="/video-poster.webp"
       >
         <source src="/video.mp4" type="video/mp4" />
       </video>
@@ -89,39 +92,32 @@ export default function Hero() {
       {/* ── Content ── */}
       <div className="relative z-10 h-full flex flex-col justify-end pb-24 lg:pb-32">
         <div className="max-w-[1400px] mx-auto w-full px-6 lg:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="text-eyebrow flex items-center gap-3 mb-8"
+          {/* Entrance runs in CSS (.reveal-up) so it starts with the first paint, not after hydration */}
+          <div
+            style={reveal({ y: 24, duration: 0.9, delay: 0.2 })}
+            className="reveal-up text-eyebrow flex items-center gap-3 mb-8"
           >
             <span className="w-8 h-px bg-crimson" />
             {t.eyebrow}
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-            className="text-display text-[14vw] md:text-[10vw] lg:text-[8.4vw]"
+          <h1
+            style={reveal({ y: 30, duration: 1.1, ease: [0.2, 0.8, 0.2, 1] })}
+            className="reveal-up text-display text-[14vw] md:text-[10vw] lg:text-[8.4vw]"
           >
             {t.titleA} <span className="metallic">{t.titleB}</span> {t.titleC}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed"
+          <p
+            style={reveal({ y: 20, duration: 1, delay: 0.8 })}
+            className="reveal-up mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed"
           >
             {t.body}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+          <div
+            style={reveal({ y: 20, duration: 1, delay: 1 })}
+            className="reveal-up mt-10 flex flex-wrap items-center gap-4"
           >
             <a href="#formula" className="btn-primary">
               {t.explore}
@@ -131,7 +127,7 @@ export default function Hero() {
               <PlayIcon />
               {t.watch}
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
 
