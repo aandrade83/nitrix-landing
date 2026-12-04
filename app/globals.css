@@ -278,8 +278,23 @@ body {
   animation: ringDash 3.2s linear infinite;
 }
 
+/* ─── Entrance reveal for above-the-fold content ───
+   Pure CSS, so it starts with the first paint instead of waiting for React to hydrate
+   (the hero H1 used to stay at opacity 0 until the JS bundle ran, delaying LCP).
+   Same motion as the previous framer-motion entrance: the fade uses framer's WAAPI
+   default ease (easeOut) and the slide its JS default (easeInOut); both can be overridden.
+   `translate` is independent of `transform`, so it composes with any transform classes. */
+@keyframes revealFade { from { opacity: 0; } }
+@keyframes revealRise { from { translate: 0 var(--reveal-y, 20px); } }
+.reveal-up {
+  animation:
+    revealFade var(--reveal-dur, 1s) var(--reveal-ease-fade, cubic-bezier(0, 0, 0.58, 1)) var(--reveal-delay, 0s) both,
+    revealRise var(--reveal-dur, 1s) var(--reveal-ease-rise, cubic-bezier(0.42, 0, 0.58, 1)) var(--reveal-delay, 0s) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-floatSoft,
   .animate-spinSlow,
-  .animate-ringDash { animation: none; }
+  .animate-ringDash,
+  .reveal-up { animation: none; }
 }

@@ -4,42 +4,34 @@ import S7BlendSection from "@/components/pages/ingredients/S7BlendSection";
 import SupportingIngredients from "@/components/pages/ingredients/SupportingIngredients";
 import TransparencySection from "@/components/pages/ingredients/TransparencySection";
 import FlavorsSection from "@/components/sections/FlavorsSection";
-import { languageAlternates, type Locale } from "@/lib/i18n/config";
 import { resolveLocale } from "@/lib/i18n/server";
-
-const meta: Record<Locale, Metadata> = {
-  en: {
-    title: "Ingredients — The S7® Blend & Full Formula",
-    description:
-      "Full label transparency. Every ingredient in NitricX disclosed with exact doses. S7® Blend: 7 plant-based ingredients clinically proven to increase nitric oxide by 40%.",
-    openGraph: {
-      title: "NitricX Ingredients — S7® Blend & Full Formula",
-      description:
-        "Seven plants. Six supporting ingredients. One premium pre-workout formula with zero synthetic fillers.",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
-    },
-  },
-  es: {
-    title: "Ingredientes — El S7® Blend y la Fórmula Completa",
-    description:
-      "Transparencia total en la etiqueta. Cada ingrediente de NitricX declarado con su dosis exacta. S7® Blend: 7 ingredientes vegetales clínicamente probados para aumentar el óxido nítrico en un 40%.",
-    openGraph: {
-      title: "Ingredientes NitricX — S7® Blend y Fórmula Completa",
-      description:
-        "Siete plantas. Seis ingredientes de apoyo. Una fórmula pre-entreno premium sin rellenos sintéticos.",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
-    },
-  },
-};
+import JsonLd from "@/components/seo/JsonLd";
+import { webPageGraph } from "@/lib/seo/jsonld";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { pageText } from "@/lib/seo/pages";
+import { canImage, flavorKeys } from "@/lib/seo/images";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ingredients">): Promise<Metadata> {
-  const lang = await resolveLocale(params);
-  return { ...meta[lang], alternates: { canonical: `/${lang}/ingredients`, ...languageAlternates("/ingredients") } };
+  return staticPageMetadata("ingredients", await resolveLocale(params));
 }
 
-export default function IngredientsPage() {
+export default async function IngredientsPage({ params }: PageProps<"/[lang]/ingredients">) {
+  const lang = await resolveLocale(params);
+  const t = pageText.ingredients[lang];
+  const graph = webPageGraph({
+    lang,
+    path: "/ingredients",
+    name: t.title,
+    description: t.description,
+    breadcrumbs: [
+      { name: pageText.home[lang].crumb, path: "/" },
+      { name: t.crumb, path: "/ingredients" },
+    ],
+    images: flavorKeys.map((f) => canImage(f, "plain")),
+  });
   return (
     <>
+      <JsonLd data={graph} />
       <div className="noise" aria-hidden="true" />
       <IngredientsHero />
       <S7BlendSection />

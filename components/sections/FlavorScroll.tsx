@@ -7,7 +7,6 @@ import {
   MotionConfig,
   useInView,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -30,7 +29,7 @@ const flavors: {
 }[] = [
   {
     id: "coconut",
-    image: "/images/flavors/coconut.png",
+    image: "/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
     width: 1067,
     height: 1376,
     accent: "#d6a24e",
@@ -40,7 +39,7 @@ const flavors: {
   },
   {
     id: "blue",
-    image: "/images/flavors/blueberry.png",
+    image: "/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
     width: 967,
     height: 1359,
     accent: "#3d6dff",
@@ -50,7 +49,7 @@ const flavors: {
   },
   {
     id: "cherry",
-    image: "/images/flavors/black.png",
+    image: "/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
     width: 1010,
     height: 1375,
     accent: "#e10a1e",
@@ -60,7 +59,7 @@ const flavors: {
   },
   {
     id: "grape",
-    image: "/images/flavors/grape.png",
+    image: "/images/products/nitricx-grape-12-oz-can-flavor-label.png",
     width: 1035,
     height: 1371,
     accent: "#8b3dff",
@@ -123,17 +122,25 @@ const ease = [0.2, 0.8, 0.2, 1] as const;
 
 // md+ gets the pinned horizontal scroll; below that the flavors stack vertically
 const DESKTOP_QUERY = "(min-width: 768px)";
-function useIsDesktop() {
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+// Media query hook that hydrates with the server value (false) and updates right after,
+// so the server HTML and the first client render always match (no hydration error).
+function useMediaQuery(query: string) {
   return useSyncExternalStore(
     (cb) => {
-      const mq = window.matchMedia(DESKTOP_QUERY);
+      const mq = window.matchMedia(query);
       mq.addEventListener("change", cb);
       return () => mq.removeEventListener("change", cb);
     },
-    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => window.matchMedia(query).matches,
     () => false
   );
 }
+const useIsDesktop = () => useMediaQuery(DESKTOP_QUERY);
+// Replaces framer's useReducedMotion(), which reads the media query during the first
+// client render and caused React error #418 (hydration mismatch) for reduced-motion visitors.
+const useReducedMotion = () => useMediaQuery(REDUCED_MOTION_QUERY);
 
 export default function FlavorScroll() {
   const t = content[useLocale()];

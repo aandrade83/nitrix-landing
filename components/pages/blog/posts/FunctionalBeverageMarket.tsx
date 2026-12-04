@@ -100,7 +100,7 @@ export default function FunctionalBeverageMarket() {
         The term covers a broad spectrum: sports and performance drinks, enhanced waters, plant-based energy beverages, adaptogenic teas, probiotic sodas, and nootropic shots. What connects them is the presence of bioactive ingredients formulated to produce a specific, measurable physiological outcome beyond basic hydration or caloric intake.
       </p>
       <p className="text-white/60 leading-relaxed mb-16">
-        This is a meaningful distinction from conventional beverages. A standard energy drink delivers caffeine and sugar. A functional beverage delivers a targeted ingredient stack, often with clinical backing, designed to improve a specific dimension of health or performance. The IFIC's 2022 Food and Health Survey found that 59% of U.S. consumers actively seek out these functional benefits when making beverage decisions, a figure that has grown every year since 2018.
+        This is a meaningful distinction from conventional beverages. A standard energy drink delivers caffeine and sugar. A functional beverage delivers a targeted ingredient stack, often with clinical backing, designed to improve a specific dimension of health or performance. The IFIC&apos;s 2022 Food and Health Survey found that 59% of U.S. consumers actively seek out these functional benefits when making beverage decisions, a figure that has grown every year since 2018.
       </p>
 
       {/* Main drivers */}
@@ -136,7 +136,7 @@ export default function FunctionalBeverageMarket() {
         The Performance Subcategory Is Outpacing the Broader Market
       </h2>
       <p className="text-white/60 leading-relaxed mb-6">
-        Within functional beverages, performance-focused products, those targeting energy, endurance, recovery, and cognitive output, are growing faster than any other subcategory. Mordor Intelligence's 2024 analysis identified sports and performance beverages as the highest-growth segment within functional drinks, driven by the convergence of mainstream fitness culture and ingredient science reaching commercial viability.
+        Within functional beverages, performance-focused products, those targeting energy, endurance, recovery, and cognitive output, are growing faster than any other subcategory. Mordor Intelligence&apos;s 2024 analysis identified sports and performance beverages as the highest-growth segment within functional drinks, driven by the convergence of mainstream fitness culture and ingredient science reaching commercial viability.
       </p>
       <p className="text-white/60 leading-relaxed mb-6">
         This growth is not limited to professional athletes. The largest consumer segment in performance beverages is now working professionals between 25 and 45 years old who train recreationally and expect their pre-workout, recovery, or focus beverage to contain ingredients with documented mechanisms of action. They are willing to pay a premium for that, and market data confirms they are doing exactly that.
@@ -153,7 +153,7 @@ export default function FunctionalBeverageMarket() {
         NitricX was engineered at the intersection of the two strongest currents in this market: plant-based formulation and performance-level efficacy. The S7® Blend, a patented combination of seven plant-based ingredients clinically demonstrated to increase nitric oxide production by 40%, places NitricX in the premium tier of the performance beverage segment, a tier where consumer willingness to pay is highest and loyalty is strongest.
       </p>
       <p className="text-white/60 leading-relaxed mb-16">
-        The market is expanding. The consumer is more educated than at any prior point in the category's history. And the gap between products built on marketing and products built on science is becoming visible to buyers at the shelf level. That gap is where NitricX competes, and where the highest-value segment of a $275 billion market is being contested.
+        The market is expanding. The consumer is more educated than at any prior point in the category&apos;s history. And the gap between products built on marketing and products built on science is becoming visible to buyers at the shelf level. That gap is where NitricX competes, and where the highest-value segment of a $275 billion market is being contested.
       </p>
 
       {/* References */}

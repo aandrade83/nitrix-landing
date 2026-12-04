@@ -82,7 +82,7 @@ export default function WhyS7Works() {
         Synthetic pre-workouts force this effect through megadose stimulants, primarily caffeine anhydrous and
         beta-alanine, that trigger vascular responses by stressing the cardiovascular system. S7® achieves the
         same outcome differently. It works{" "}
-        <em className="text-white not-italic font-medium">with</em> the body's own NO-producing enzymes (eNOS), amplifying
+        <em className="text-white not-italic font-medium">with</em> the body&apos;s own NO-producing enzymes (eNOS), amplifying
         what is already there rather than bypassing it entirely.
       </p>
 
@@ -126,7 +126,7 @@ export default function WhyS7Works() {
         That is the point. The blend was engineered for{" "}
         <strong className="text-white">polyphenol synergy</strong>, a principle where plant compounds from
         different botanical families modulate overlapping biological pathways in a way that amplifies each
-        other's effects.
+        other&apos;s effects.
       </p>
       <p className="text-white/60 leading-relaxed mb-6">
         Green coffee and green tea target energy and focus from two different angles. Turmeric and tart cherry
@@ -147,7 +147,7 @@ export default function WhyS7Works() {
       </h2>
       <p className="text-white/60 leading-relaxed mb-6">
         NitricX publishes every ingredient, every dose, every patent. There are no proprietary blends,
-        the industry's favorite mechanism for hiding under-dosed ingredients behind legal protection. When you read
+        the industry&apos;s favorite mechanism for hiding under-dosed ingredients behind legal protection. When you read
         the NitricX label, you are reading the entire formula.
       </p>
       <p className="text-white/60 leading-relaxed mb-6">

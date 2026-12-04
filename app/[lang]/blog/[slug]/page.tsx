@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { postSlugs, getPostBySlug, formatDate } from "@/lib/blog";
-import { languageAlternates, localizeHref, type Locale } from "@/lib/i18n/config";
+import { BLOG_IMAGE_SIZE, postSlugs, getPostBySlug, formatDate } from "@/lib/blog";
+import JsonLd from "@/components/seo/JsonLd";
+import { blogPostingNode, webPageGraph } from "@/lib/seo/jsonld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { pageText } from "@/lib/seo/pages";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
 import { resolveLocale } from "@/lib/i18n/server";
 import WhyS7Works from "@/components/pages/blog/posts/WhyS7Works";
 import WhyS7WorksEs from "@/components/pages/blog/posts/es/WhyS7Works";
@@ -19,16 +23,17 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const { slug } = await params;
   const post = getPostBySlug(slug, lang);
   if (!post) return {};
-  return {
+  return buildPageMetadata({
+    path: `/blog/${slug}`,
+    lang,
+    // Titles that already name the brand are used as-is, the rest get " | NitricX"
     title: post.title,
+    absoluteTitle: /nitricx/i.test(post.title),
     description: post.excerpt,
-    alternates: { canonical: `/${lang}/blog/${slug}`, ...languageAlternates(`/blog/${slug}`) },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt }],
-    },
-  };
+    type: "article",
+    publishedTime: post.date,
+    image: { url: post.image, ...BLOG_IMAGE_SIZE, alt: post.imageAlt },
+  });
 }
 
 const contentMap: Record<string, Record<Locale, React.ComponentType>> = {
@@ -47,8 +52,24 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog/[
   const Content = contentMap[slug]?.[lang];
   if (!Content) notFound();
 
+  const image = { src: post.image, ...BLOG_IMAGE_SIZE, category: "blog" as const, pages: [`/blog/${slug}`], alt: { en: post.imageAlt, es: post.imageAlt } };
+  const graph = webPageGraph({
+    lang,
+    path: `/blog/${slug}`,
+    name: post.title,
+    description: post.excerpt,
+    breadcrumbs: [
+      { name: pageText.home[lang].crumb, path: "/" },
+      { name: pageText.blog[lang].crumb, path: "/blog" },
+      { name: post.title, path: `/blog/${slug}` },
+    ],
+    images: [image],
+    extra: [blogPostingNode({ lang, slug, headline: post.title, description: post.excerpt, datePublished: post.date, image })],
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <div className="noise" aria-hidden="true" />
 
       {/* Hero image */}
