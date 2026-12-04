@@ -1,0 +1,41 @@
+# --- Original production entries (created on the EC2 server, 2026-10-06) ---
+.git
+.gitignore
+.next
+node_modules
+npm-debug.log*
+Dockerfile*
+docker-compose*.yml
+.env*
+README.md
+
+# --- Not needed to build or run the app (see docs/audits/DEPLOY_RUNBOOK.md) ---
+# The build only needs: package*.json, next.config.ts, tsconfig.json, postcss.config.mjs,
+# eslint.config.mjs, next-env.d.ts, proxy.ts, app/, components/, lib/ and public/.
+# Audit reports, screenshots, brand proposals and deployment docs
+docs
+# Automated SEO tests and their output (run from a workstation, not in the image)
+tests
+playwright.config.ts
+test-results
+playwright-report
+# Local tool and editor configuration
+.claude
+CLAUDE.md
+AGENTS.md
+.vscode
+.idea
+# Previous hosting (Vercel) configuration, not used on AWS
+vercel.json
+.vercel
+# Build caches, temporary files and backups
+*.tsbuildinfo
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+backup
+backups
+.DS_Store
+Thumbs.db

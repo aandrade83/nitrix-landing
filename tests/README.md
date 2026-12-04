@@ -24,6 +24,24 @@ npm run test:seo                    # starts `next start -p 3100` if nothing is 
   (PowerShell: `$env:BASE_URL="https://www.nitricx.com"; npm run test:seo -- --project=seo`)
 - HTML report: `npx playwright show-report test-results/report`
 
+## Production-equivalent run (Docker standalone)
+
+`npm run test:seo` starts `next start`. Next.js warns that `next start` "does not work with
+output: standalone", but it serves the same build. Production runs the **standalone server
+inside Docker** (see `Dockerfile`), so validate a release candidate against a container:
+
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://www.nitricx.com -t app-nitricx:candidate-local .
+docker run -d --rm --name nitricx-web-candidate -p 127.0.0.1:3101:3000 app-nitricx:candidate-local
+BASE_URL=http://127.0.0.1:3101 npm run test:seo      # 88 passed
+docker stop nitricx-web-candidate
+```
+
+On Windows with the repo in OneDrive, `docker build` fails with `invalid file request` (OneDrive
+reparse points). Build from a plain copy instead:
+`git ls-files -z -co --exclude-standard | tar --null -T - -cf - | tar -xf - -C <dir-outside-onedrive>`.
+On the server, the same candidate can be tested through an SSH tunnel (`docs/audits/DEPLOY_RUNBOOK.md`, step D).
+
 ## Known issues
 
 There are none right now: every test must pass, with no expected failures.

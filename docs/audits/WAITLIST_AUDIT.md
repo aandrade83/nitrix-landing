@@ -49,7 +49,7 @@ El formulario ya **no muestra una confirmación si el correo no se guardó**:
 4. Página de privacidad y enlace junto al formulario.
 5. Pruebas: ruta con proveedor simulado (éxito, error y duplicado) y formulario. La prueba e2e actual se adapta al nuevo estado.
 
-`/api/*` ya queda fuera del middleware de idioma (`proxy.ts`: `matcher` excluye `api`), y el servidor actual (`next start` tras nginx) admite rutas de API sin cambios de infraestructura.
+`/api/*` ya queda fuera del middleware de idioma (`proxy.ts`: `matcher` excluye `api`), y el servidor actual (Next.js standalone en Docker, tras nginx) admite rutas de API sin cambios de infraestructura. La clave del proveedor se pasaría como variable de entorno del servicio `nitricx` en `docker-compose.yml`, no en el build.
 
 ## 5. Decisiones pendientes del negocio
 

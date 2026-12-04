@@ -19,6 +19,9 @@ const renamedImages: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // Production runs the standalone server (node server.js) inside Docker on AWS EC2.
+  // See Dockerfile and docs/audits/DEPLOY_RUNBOOK.md.
+  output: "standalone",
   poweredByHeader: false,
   // public/ files default to "max-age=0", so every visit re-requests multi-MB PNGs and
   // the hero video. File names are not content-hashed, so cache for a day (not "immutable")

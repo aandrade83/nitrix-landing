@@ -1,0 +1,14 @@
+services:
+  nitricx:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: https://www.nitricx.com
+    container_name: nitricx-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0

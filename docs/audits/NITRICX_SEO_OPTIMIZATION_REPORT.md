@@ -4,8 +4,8 @@
 |---|---|
 | **Fecha** | 2026-12-04 |
 | **Rama** | `feat/seo-optimization` (desde `main` @ `29d318b`) |
-| **Estado** | Implementado y validado en local, más el hito de consolidación del 2026-12-04 (§17), con las decisiones del responsable aplicadas (§17.10). **Sin commit, push ni deploy** (pendiente de revisión final) |
-| **Sitio** | https://www.nitricx.com (Next.js en AWS detrás de nginx) |
+| **Estado** | Implementado y validado en local, más el hito de consolidación del 2026-12-04 (§17) con las decisiones aplicadas (§17.10), y la infraestructura Docker versionada (§18). En el PR #3, **sin merge ni deploy** |
+| **Sitio** | https://www.nitricx.com (Next.js standalone en Docker Compose sobre AWS EC2, detrás de nginx) |
 | **Documentos anexos** | [`GOOGLE_SEARCH_CONSOLE_GUIDE.md`](GOOGLE_SEARCH_CONSOLE_GUIDE.md) · [`nginx-seo-proposal.conf`](nginx-seo-proposal.conf) · [`screenshots/`](screenshots/) · [`brand-proposals/`](brand-proposals/) · [`WAITLIST_AUDIT.md`](WAITLIST_AUDIT.md) · [`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md) · [`../../tests/README.md`](../../tests/README.md) |
 
 ---
@@ -63,7 +63,7 @@ Google no tenía casi nada con qué entender el sitio actual:
 | Framework | Next.js **16.2.6** (App Router), React 19.2.4, Tailwind 4, framer-motion 12 |
 | Renderizado | **SSG**: todas las páginas se prerenderizan (`generateStaticParams`). Googlebot recibe el HTML completo sin ejecutar JS. ✔ |
 | Idiomas | `/en/*` y `/es/*`. `proxy.ts` (equivalente a middleware) redirige las rutas sin idioma según la cookie o `Accept-Language` (307) |
-| Hosting | `next start` detrás de **nginx** en AWS (cabecera `Server: nginx`, `x-nextjs-cache: HIT`) |
+| Hosting | Next.js detrás de **nginx** en AWS (cabecera `Server: nginx`, `x-nextjs-cache: HIT`). Verificado después (§18): **Docker Compose** en EC2, Next.js standalone en `127.0.0.1:3001` |
 | Restos de otros entornos | `vercel.json` y la rama remota `deploy/vercel` (no son públicos), los SVG de plantilla de create-next-app en `public/` (incluido `vercel.svg`) y el **favicon de Vercel** |
 | Tests | No hay tests automatizados en el proyecto. Lint con 6 errores previos (apóstrofes sin escapar en 2 artículos) |
 
@@ -611,40 +611,26 @@ Todas requieren aprobación del contenido y de las afirmaciones (claims):
 
 ## 14. Procedimiento de despliegue
 
-**Lo que se sabe del servidor (verificado desde fuera, 2026-12-04):** las respuestas llevan `Server: nginx` y `X-Powered-By: Next.js` / `x-nextjs-cache`. Es decir, un nginx en AWS hace de proxy inverso hacia `next start`, no hacia Vercel. **Lo que no se sabe** y hay que comprobar en el servidor antes de desplegar: el directorio de la aplicación, el usuario, la versión de Node, si la build se hace en el servidor o se copia, y **cómo se arranca y se reinicia el proceso** (pm2, systemd, Docker, `screen`/`nohup`…). El repositorio y la bitácora no lo documentan, y este informe no lo supone.
+> **Actualizado el 2026-12-04 (§18).** La primera versión de esta sección suponía un `next start` gestionado por pm2 o systemd, porque el repositorio no documentaba el servidor. El responsable verificó la infraestructura real: **AWS EC2 + Docker Compose** (servicio `nitricx`, contenedor `nitricx-web`, imagen `app-nitricx`, `127.0.0.1:3001`), Next.js **standalone** y nginx con Let's Encrypt. El procedimiento vigente, con comandos exactos, es **[`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md)**.
 
-1. **Revisar** este informe y los cambios: `git status` y `git diff main`. Los archivos nuevos están marcados con *intent-to-add*, así que aparecen en el diff. Ojo: `git diff main...feat/seo-optimization` (tres puntos) **solo** muestra lo que ya tiene commit, y hoy no hay ninguno.
-2. Hacer **commit** en `feat/seo-optimization` y abrir un **PR** a `main` (pendiente de autorización).
-3. **Identificar el procedimiento real en el servidor** (solo lectura):
-   ```bash
-   ps -eo pid,user,cmd | grep -E "next|node" | grep -v grep   # cómo corre hoy (comando, usuario, directorio)
-   command -v pm2 && pm2 ls                                    # ¿pm2?
-   systemctl list-units --type=service | grep -iE "next|node|nitric"   # ¿systemd?
-   docker ps 2>/dev/null                                       # ¿Docker?
-   sudo ls -l /proc/<PID>/cwd                                  # directorio de la app
-   node -v                                                     # el proyecto usa Next 16 (Node ≥ 20.9)
-   ```
-4. **Antes de construir**, guardar la build que está en producción para que el rollback sea rápido (ver §15): `cp -a .next ../nitricx-next-backup-$(date +%F)` y anotar el commit actual (`git rev-parse HEAD`).
-5. Actualizar el código (`git fetch && git checkout <commit aprobado>`), ejecutar `npm ci` y `npm run build`. **La build debe terminar sin errores antes de reiniciar**: mientras se construye, el proceso en marcha sigue sirviendo la versión anterior.
-6. **Reiniciar el proceso con el mecanismo identificado en el paso 3.** Por ejemplo, `pm2 restart <nombre>` **solo si** el paso 3 mostró pm2, o `sudo systemctl restart <servicio>` **solo si** mostró systemd.
-7. Comprobar el sitio: `BASE_URL=https://www.nitricx.com npm run test:seo -- --project=seo` desde cualquier equipo con el repositorio, o los curl de la [guía de GSC, §0](GOOGLE_SEARCH_CONSOLE_GUIDE.md).
-8. (Si se aprueba) aplicar la propuesta de nginx siguiendo su procedimiento: descubrir la configuración, copia de seguridad, `nginx -t`, `reload` y verificación.
-9. Ejecutar los pasos de Search Console.
-
-No hacen falta variables de entorno nuevas. `NEXT_PUBLIC_SITE_URL` es opcional (por defecto, `https://www.nitricx.com`). `@playwright/test` es una dependencia de desarrollo: `npm ci` la instala, pero no descarga navegadores ni afecta a la build.
+Resumen del procedimiento manual (sin GitHub Actions, intencionadamente):
+1. **Preparación** (solo lectura): repositorio, commit, Compose, espacio en disco, imagen y contenedor actuales.
+2. **Respaldo**: los cuatro archivos locales del servidor, el commit y la **imagen en ejecución**, con un tag `app-nitricx:rollback-…`.
+3. **Reconciliación** del árbol de trabajo: restaurar solo `next.config.ts`, apartar los tres archivos Docker no versionados y hacer `git pull --ff-only` (ahora vienen de GitHub).
+4. **Imagen candidata** construida aparte y validada en `127.0.0.1:3101`, sin tocar `nitricx-web`. Puede validarse con la suite completa mediante un túnel SSH.
+5. **Activación**: `docker image tag … app-nitricx:latest` y `docker compose up -d --no-build --no-deps --force-recreate nitricx`.
+6. **Validación**: `BASE_URL=https://www.nitricx.com npm run test:seo` (88), matriz `curl` y comprobaciones manuales.
+7. nginx y Search Console: después, solo con autorización.
 
 ## 15. Procedimiento de rollback
 
-- **Aplicación: no es inmediato.** Requiere volver al commit anterior y reiniciar. Hay dos caminos:
-  - **Rápido (minutos)**, si se guardó la build en el paso 4 de §14: `git checkout <sha-anterior>`, restaurar la carpeta `.next` guardada, ejecutar `npm ci` si cambió `package-lock.json` y reiniciar el proceso. No recompila.
-  - **Completo**, si no se guardó la build: `git checkout <sha-anterior> && npm ci && npm run build` y reiniciar. Hay que reinstalar dependencias y recompilar. La build local limpia tarda ~10 s (§17.8), más `npm ci`; en el servidor depende de la instancia. Mientras se recompila, el proceso sigue sirviendo la versión que se quiere retirar.
-  - No hay migraciones ni datos persistentes que revertir.
-- **Efecto del rollback:** vuelven los 404 de robots, sitemap y OG; desaparecen los 410; las URLs nuevas de las imágenes darían 404; y vuelve el video con audio, sin póster. **Si Google ya rastreó las URLs nuevas**, conviene conservar `public/images/products/*` o redirigir las URLs nuevas a las antiguas, para no generar 404 en imágenes ya indexadas.
-- **nginx:** es independiente de la aplicación. Se restaura la copia de seguridad del archivo y se ejecuta `nginx -t` y `nginx -s reload`; tarda segundos (procedimiento en [`nginx-seo-proposal.conf`](nginx-seo-proposal.conf), paso F).
-- **Search Console:** no requiere acciones. Los sitemaps enviados que respondan 404 se marcan como error y no causan daño.
+- **Contenedor, inmediato y sin recompilar:** volver a etiquetar como `app-nitricx:latest` la imagen respaldada en el paso 2 y ejecutar `docker compose up -d --no-build --no-deps --force-recreate nitricx`. Tarda segundos. `--no-build` impide que Compose reconstruya la imagen nueva. Se simuló localmente con Compose (§18.3). Detalle en el runbook, G.1.
+- **Código, distinto del rollback del contenedor:** revertir el merge en GitHub (`git revert -m 1 <merge>` mediante un PR) y desplegar de nuevo con el procedimiento normal. Runbook, G.2.
+- No hay migraciones ni datos persistentes que revertir. El contenedor no tiene volúmenes.
+- **Efecto del rollback:** vuelven los 404 de robots, sitemap y OG; desaparecen los 410; las URLs nuevas de las imágenes darían 404; y vuelve el video con audio, sin póster. **Si Google ya rastreó las URLs nuevas**, conviene conservar `public/images/products/*` o redirigir las URLs nuevas a las antiguas.
+- **nginx:** es independiente de la aplicación. Se restaura la copia de seguridad del archivo y se ejecuta `nginx -t` y `nginx -s reload` ([`nginx-seo-proposal.conf`](nginx-seo-proposal.conf), paso F).
+- **Search Console:** no requiere acciones.
 - **Video:** el original con audio está guardado fuera del repositorio en `NITRICX/source/backup/video.original-with-audio.mp4`, y también en el historial de Git.
-
----
 
 ## 16. Estado final de Git
 
@@ -867,7 +853,7 @@ Peso de la Home: 5 410 → 5 271 KB (−139 KB, el audio). CLS 0 en todas las ru
 |---|---|---|
 | **Local** (build de producción de la rama, `localhost:3100`) | Suite completa (88), Lighthouse simulado y devtools, 28 capturas comparativas, `tsc`, `eslint` y `next build` | Todo correcto (§17.8 y §17.10) |
 | **Producción actual** (`https://www.nitricx.com`, todavía con `main`) | Proyecto `seo` en modo lectura (`BASE_URL=https://www.nitricx.com`), cabeceras HTTP y HTML público | Línea base sin los cambios (sin sitemap ni robots, URLs de Wix en 404, sin redirecciones de imágenes): fallos esperados. El servidor responde `Server: nginx` y `X-Powered-By: Next.js`. Los DNS muestran correo en Google Workspace (§17.10-4) |
-| **Pendiente** (requiere despliegue o acceso) | <ul><li>Repetir `BASE_URL=https://www.nitricx.com npm run test:seo -- --project=seo` tras el despliegue: debe dar **42/42**</li><li>PageSpeed Insights y CrUX en producción</li><li>Prueba de resultados enriquecidos y Schema Markup Validator sobre las URLs públicas</li><li>Verificación de nginx (paso E de la propuesta)</li><li>Correo de prueba a `management@nitricx.com`</li><li>Todos los pasos de Search Console</li></ul> | — |
+| **Pendiente** (requiere despliegue o acceso) | <ul><li>Repetir `BASE_URL=https://www.nitricx.com npm run test:seo` tras el despliegue: debe dar **88/88**</li><li>PageSpeed Insights y CrUX en producción</li><li>Prueba de resultados enriquecidos y Schema Markup Validator sobre las URLs públicas</li><li>Verificación de nginx (paso E de la propuesta)</li><li>Correo de prueba a `management@nitricx.com`</li><li>Todos los pasos de Search Console</li></ul> | — |
 
 ### 17.6 Correcciones a la guía de Search Console
 
@@ -911,7 +897,7 @@ Versión final, después de aplicar las decisiones de §17.10:
 | `npm run test:seo` | — (no existía) | **88/88**, sin fallos esperados |
 | Errores de consola en las 28 capturas (14 rutas × 2 viewports) | 10 páginas con errores | **0** |
 
-`next start` escribe `Error: Internal: NoFallbackError` en su log cuando recibe una URL inexistente de una ruta dinámica (por ejemplo `/es/blog/no-such-post` o `/video-missing.mp4`). Es una traza interna de Next.js. La respuesta es un **404 correcto**, como comprueban las pruebas, y no afecta a los visitantes.
+`next start` (y el servidor standalone del contenedor, §18) escribe `Error: Internal: NoFallbackError` en su log cuando recibe una URL inexistente de una ruta dinámica (por ejemplo `/es/blog/no-such-post` o `/video-missing.mp4`). Es una traza interna de Next.js. La respuesta es un **404 correcto**, como comprueban las pruebas, y no afecta a los visitantes.
 
 ### 17.9 Archivos de este hito
 
@@ -1020,12 +1006,12 @@ Conclusión: es una dirección del dominio con correo operativo, y el propietari
 **Antes del despliegue**
 - [ ] Enviar un correo de prueba a `management@nitricx.com` y confirmar quién lo atiende
 - [ ] Revisión final del diff (`git diff main`) por parte del responsable
-- [ ] Commit y PR de `feat/seo-optimization` → `main` (requiere autorización)
+- [x] Commit y PR #3 de `feat/seo-optimization` → `main` (`79c1dfd` + segundo commit de infraestructura, §18)
 
 **Despliegue** (requiere autorización)
-- [ ] Identificar en el servidor cómo corre la app (§14, paso 3) y guardar la build actual
-- [ ] `npm ci && npm run build` y reiniciar con el mecanismo identificado
-- [ ] `BASE_URL=https://www.nitricx.com npm run test:seo -- --project=seo` → **42/42**
+- [ ] Merge del PR #3 (requiere autorización). Ojo: activará un despliegue Production en Vercel mientras no se desconecte (§18.5)
+- [ ] [`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md) A–E: preparación, respaldo y tag de la imagen actual, reconciliación del árbol de trabajo, imagen candidata validada en `:3101` (88 por túnel SSH) y activación con `docker compose up -d --no-build --no-deps --force-recreate nitricx`
+- [ ] `BASE_URL=https://www.nitricx.com npm run test:seo` → **88/88** (runbook F)
 - [ ] Comprobar el favicon en una pestaña nueva y el logo en `https://www.nitricx.com/images/brand/nitricx-logo.png`
 - [ ] PageSpeed Insights (mobile y desktop) de `/en`, `/en/ingredients` y `/en/performance`; anotar los valores
 - [ ] Prueba de resultados enriquecidos y Schema Markup Validator sobre `/en`, `/es/ingredients` y un artículo (Organization con `logo`)
@@ -1038,3 +1024,100 @@ Conclusión: es una dirección del dominio con correo operativo, y el propietari
 - [ ] Waitlist con almacenamiento real: proveedor, política de privacidad y doble opt-in ([`WAITLIST_AUDIT.md`](WAITLIST_AUDIT.md))
 - [ ] Logo e iconos exportados del vector original del diseñador
 - [ ] Recursos sin uso de `public/`: decidir más adelante (§17.2-G); por ahora se mantienen
+
+---
+
+## 18. Infraestructura AWS: configuración Docker versionada y runbook manual (2026-12-04)
+
+El responsable verificó directamente el servidor de producción. Al migrar de Vercel a AWS (2026-10-06), los archivos Docker se crearon en el servidor y nunca se subieron a GitHub. Por eso este informe no encontraba la configuración de despliegue y §14 suponía un `next start`. Este bloque corresponde al segundo commit del PR #3: `chore(deploy): version AWS Docker configuration and manual deployment runbook`.
+
+### 18.1 Infraestructura real
+
+AWS EC2 (usuario `ubuntu`), directorio `/opt/nitricx/app` con `main` @ `29d318b`.
+
+| Elemento | Valor |
+|---|---|
+| Docker Compose | 2.40.3 · proyecto `app` · servicio `nitricx` |
+| Contenedor / imagen | `nitricx-web` / `app-nitricx` |
+| Puerto | `127.0.0.1:3001→3000` |
+| Política de reinicio y volúmenes | `unless-stopped`, sin volúmenes |
+| Next.js | standalone |
+| Proxy y TLS | nginx + Let's Encrypt |
+
+El servidor aloja otros proyectos y contenedores. **Decisión de arquitectura:** mantener la infraestructura y desplegar a mano (GitHub → `git pull` → Docker Compose). **No** se usan GitHub Actions, CI/CD, pm2, systemd, Kubernetes, ECR, GHCR ni otros servicios de AWS.
+
+### 18.2 Archivos incorporados al repositorio
+
+| Archivo | Estado frente a producción |
+|---|---|
+| `Dockerfile` | **Idéntico** al del servidor: multi-etapa `node:24-alpine` (`deps` → `builder` → `runner`), standalone, usuario `nextjs`, `CMD node server.js` |
+| `docker-compose.yml` | **Idéntico** al del servidor |
+| `.dockerignore` | Las **9 entradas originales se conservan**. Se **añaden** exclusiones de: `docs`, `tests`, `playwright.config.ts`, `test-results`, `playwright-report`, `.claude`, `CLAUDE.md`, `AGENTS.md`, configuración de editores, `vercel.json` y `.vercel`, `*.tsbuildinfo` y archivos temporales o de respaldo (`*.log`, `*.tmp`, `*.bak`, `*.orig`, `*.swp`, `backup`, `backups`, `.DS_Store`, `Thumbs.db`). Antes se verificó que ningún archivo de `app/`, `components/`, `lib/`, `proxy.ts` ni de la configuración importa nada excluido: solo hay menciones en comentarios. El contexto de construcción contiene lo necesario (`package*.json`, configuración, `app/`, `components/`, `lib/` y `public/`) |
+| `next.config.ts` | Añade `output: "standalone"`, el único cambio local del servidor. **Conserva** `poweredByHeader: false`, las cabeceras `Cache-Control` de `/images`, `/video.mp4`, `/video-poster.webp` y `/og-image.jpg`, y las 13 redirecciones 308 de imágenes renombradas |
+
+La build genera `.next/standalone/server.js` (con `node_modules` mínimos que incluyen `next`, `react` y `sharp`) y `.next/static`. `next start` sigue funcionando en local con un aviso de Next.js. La validación equivalente a producción es la de Docker (§18.3).
+
+### 18.3 Validación con Docker, el mismo mecanismo que producción
+
+Docker Desktop 29.5.3 y Compose v5.1.4 en local (Windows).
+
+| Comprobación | Resultado |
+|---|---|
+| Contexto de construcción | Construir desde la carpeta de OneDrive falla (`invalid file request`): los archivos son *reparse points* de OneDrive. Es una limitación **solo de esta estación de trabajo**. Se construyó desde una copia fuera de OneDrive con exactamente los archivos que entrega Git (`git ls-files -co --exclude-standard`), equivalente al checkout del servidor. Contexto: 61 MB |
+| `docker build` con el `Dockerfile` de producción y `NEXT_PUBLIC_SITE_URL=https://www.nitricx.com` | ✔ en 103 s. Imagen de 420 MB |
+| Contenedor temporal `nitricx-web-candidate` en `127.0.0.1:3101` (nombre y puerto distintos de producción) | ✔ `Ready`; responde 200 |
+| Usuario del proceso | ✔ **no root**: `uid=1001(nextjs)`. Su grupo primario es `nogroup`, porque `adduser --system` no lo asigna. Los archivos son `nextjs:nodejs`. No se cambió para no alterar la arquitectura que funciona |
+| Servidor standalone | ✔ `node server.js` (`next-server v16.2.6`); `public/` y `.next/static` servidos |
+| `sharp` en Alpine | ✔ `@img/sharp-linuxmusl-x64`, sharp 0.34.5, libvips 8.17.3 |
+| `next/image` | ✔ la foto de Performance (JPEG de 116 KB) se sirve como **WebP de 33,8 KB** con `Accept: image/webp`, y como JPEG sin él. La caché `.next/cache/images` se puede escribir (44 MB tras la suite). Es efímera, porque no hay volúmenes, y se regenera tras cada release |
+| **Suite completa contra el contenedor** (`BASE_URL=http://127.0.0.1:3101`) | ✔ **88/88** en 1,7 min (42 de rastreo y 23 × 2 de navegador) |
+| Cabeceras y rutas | ✔ sin `X-Powered-By`; `Cache-Control` correcto; sitemap 14 URLs; image-sitemap 14 imágenes; favicon y Apple icon 200; `/images/ceo.png` → 308; `/services` → 410; `Host: nitricx.com` → 308 `https://www.nitricx.com/…` |
+| Logs | Solo `NoFallbackError` ante URLs inexistentes: pendiente conocido y no bloqueante, con 404 correcto |
+| Simulación de Compose (proyecto `app`) | ✔ `docker compose config --images` → `app-nitricx`. **Activación:** se etiquetó la candidata como `app-nitricx:latest` y se ejecutó `up -d --no-build --no-deps --force-recreate nitricx`: el contenedor corrió con la imagen candidata en `127.0.0.1:3001`. **Rollback:** se volvió a etiquetar una imagen distinta como `latest` y se repitió el mismo comando: el contenedor pasó a esa imagen sin construir nada |
+| Limpieza | Se eliminaron los contenedores e imágenes de prueba locales. No se tocó ningún otro contenedor |
+
+**No validado todavía:** la construcción en el propio EC2 (arquitectura y espacio del servidor). El runbook (paso D) la valida **antes** de activar, con un contenedor candidato en `127.0.0.1:3101` y la suite completa a través de un túnel SSH.
+
+### 18.4 Runbook de despliegue manual
+
+Reescrito por completo: **[`DEPLOY_RUNBOOK.md`](DEPLOY_RUNBOOK.md)**.
+
+| Paso | Contenido |
+|---|---|
+| A. Preparación | Solo lectura: remoto, rama, commit, `git status` (4 líneas esperadas), Compose, contenedor, imagen, inventario de los demás contenedores, disco y puerto libre para la candidata |
+| B. Respaldo | Los 4 archivos con `SHA256SUMS`, el commit, el ID exacto de la imagen en ejecución y un **tag `app-nitricx:rollback-29d318b-<fecha>`**. Todo fuera del árbol de trabajo |
+| C. Reconciliación | 1. Verificar que no hay otros cambios. 2–3. Comprobar los respaldos. 4. `git restore` **solo** de `next.config.ts`. 5. Mover a `$BK/worktree-moved/` **solo** los 3 archivos Docker. 6. `git pull --ff-only` después del merge. 7. Confirmar que los 4 archivos están versionados. 8. Confirmar `standalone` y comparar con los respaldos. 9. `git status` vacío. También incluye cómo volver atrás sin pérdida si el *pull* falla. Sin `reset --hard`, `clean` ni `stash` |
+| D. Candidata | `docker build -t app-nitricx:candidate-<sha>` con `nitricx-web` sirviendo tráfico. Contenedor temporal en `:3101`, comprobaciones con `curl` y suite completa por túnel SSH |
+| E. Activación | Etiquetar la candidata como `app-nitricx:latest` y `docker compose up -d --no-build --no-deps --force-recreate nitricx`. Prohibido `down` y `prune`. Unos segundos de 502 durante la recreación |
+| F. Validación | Contenedor, puerto 3001, logs, HTTP local y HTTPS público, `BASE_URL=https://www.nitricx.com npm run test:seo` (88), matriz `curl` (incluido `next/image` WebP) y comprobaciones manuales |
+| G. Rollback | **G.1 contenedor, inmediato y sin recompilar:** etiquetar la imagen de respaldo como `latest` y `up --no-build`. **G.2 código:** revertir el merge en GitHub, como procedimiento separado |
+| H. Limpieza | `docker image rm` solo de los tags de NitricX, nunca `prune` |
+
+### 18.5 Vercel (infraestructura anterior)
+
+- **Integración:** la GitHub App de Vercel sigue activa (el repositorio no tiene webhooks). Crea despliegues *Preview* en ramas y PRs, y despliegues **Production en cada push a `main`**: el último, `29d318b`, del 2026-09-24. **El merge del PR #3 generará otro.**
+- **Copia pública:** `https://nitrix-landing.vercel.app` responde **200** con el sitio, aunque con `canonical` hacia `https://www.nitricx.com`. Las demás URLs de Vercel piden inicio de sesión.
+- **Check del PR #3:** el check «Vercel» del PR #3 aprobó la build, pero **no valida producción**.
+- **Restos en el repositorio:** `vercel.json`, la rama `deploy/vercel` (histórica, anterior a `main`), `.vercel` en `.gitignore` y la plantilla del README, ya sustituida por la sección de infraestructura.
+- **Desconexión (instrucciones, sin ejecutar):** Vercel → proyecto `nitrix-landing` → *Settings → Git → Disconnect*. Afecta solo a ese proyecto. La alternativa desde la GitHub App solo si su acceso está en «Only select repositories». Después, con autorización: proteger o retirar la copia pública, comprobar los dominios del proyecto en Vercel, eliminar `vercel.json` y decidir qué hacer con `deploy/vercel`. Detalle en el runbook, sección I.
+- No se eliminaron proyectos, dominios, ramas ni integraciones. No se añadió GitHub Actions.
+
+### 18.6 Documentación permanente
+
+- `README.md`: se sustituyó la plantilla de create-next-app por una sección de **infraestructura y despliegue**. Cubre la arquitectura (EC2, Compose, puerto, nginx, directorio), el procedimiento manual, el rollback y la ausencia intencionada de GitHub Actions, con enlace al runbook.
+- `CLAUDE.md`, el contexto que carga Claude Code: infraestructura, política de despliegue, comandos prohibidos en el servidor compartido, validación (incluida la de Docker) y reglas de contenido.
+- `tests/README.md`: ejecución de la suite contra el contenedor standalone y la solución para OneDrive.
+- `nginx-seo-proposal.conf`: el upstream real (`127.0.0.1:3001`) sustituye al marcador de posición.
+- §14 y §15 de este informe: actualizados al procedimiento Docker.
+
+### 18.7 Validación final del segundo commit
+
+| Comprobación | Resultado |
+|---|---|
+| `next build` (limpio, con `output: "standalone"`) | ✔ en 11 s; genera `.next/standalone/server.js` y `.next/static` |
+| `tsc --noEmit` | ✔ |
+| ESLint | ✔ 0 errores, 0 avisos |
+| `npm run test:seo` en local (`next start`) | ✔ **88/88** |
+| `npm run test:seo` contra el **contenedor Docker standalone** | ✔ **88/88** |
+| Docker build y ejecución | ✔ (§18.3) |
+| Construcción en EC2, despliegue y producción | **Pendiente**: requiere merge y autorización (runbook A–F) |
