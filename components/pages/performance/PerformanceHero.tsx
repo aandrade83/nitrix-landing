@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { performanceHeroImage } from "@/lib/seo/images";
+import { reveal } from "@/components/ui/reveal";
 
 const content = {
   en: {
-    imageAlt: "NitricX athlete performance",
     eyebrow: "Performance Science",
     titleA: "Your body.",
     titleB: "Unleashed.",
@@ -17,7 +18,6 @@ const content = {
     ],
   },
   es: {
-    imageAlt: "Rendimiento de atleta NitricX",
     eyebrow: "Ciencia del Rendimiento",
     titleA: "Tu cuerpo.",
     titleB: "Liberado.",
@@ -31,7 +31,8 @@ const content = {
 };
 
 export default function PerformanceHero() {
-  const t = content[useLocale()];
+  const lang = useLocale();
+  const t = content[lang];
 
   return (
     <section className="relative min-h-[70vh] flex items-end pb-20 overflow-hidden pt-32">
@@ -45,52 +46,48 @@ export default function PerformanceHero() {
             backgroundSize: "80px 80px",
           }}
         />
-        {/* Product image full bleed */}
+        {/* Athlete image full bleed (desktop only) */}
         <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden lg:block">
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent z-10" />
-          <img
-            src="/images/IMG_3188_edited.jpg"
-            alt={t.imageAlt}
-            className="w-full h-full object-cover object-center opacity-50"
+          {/* Blends the bright sky into the header and the photo's bottom edge into the next section */}
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink z-10" />
+          <Image
+            src={performanceHeroImage.src}
+            alt={performanceHeroImage.alt[lang]}
+            fill
+            sizes="50vw"
+            className="object-cover object-center opacity-50 brightness-90"
           />
         </div>
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-eyebrow flex items-center gap-3 mb-6"
+        <div
+          style={reveal({ y: 20, duration: 0.6 })}
+          className="reveal-up text-eyebrow flex items-center gap-3 mb-6"
         >
           <span className="w-8 h-px bg-crimson" />
           {t.eyebrow}
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-          className="text-display text-6xl md:text-8xl lg:text-[9vw] max-w-4xl"
+        <h1
+          style={reveal({ y: 30, duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] })}
+          className="reveal-up text-display text-6xl md:text-8xl lg:text-[9vw] max-w-4xl"
         >
           {t.titleA}<br />
           <span className="metallic">{t.titleB}</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-          className="mt-8 max-w-xl text-white/60 text-lg leading-relaxed"
+        <p
+          style={reveal({ y: 20, duration: 0.8, delay: 0.35 })}
+          className="reveal-up mt-8 max-w-xl text-white/60 text-lg leading-relaxed"
         >
           {t.body}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-10 flex gap-10"
+        <div
+          style={reveal({ y: 0, duration: 0.8, delay: 0.6 })}
+          className="reveal-up mt-10 flex gap-10"
         >
           {t.stats.map((stat) => (
             <div key={stat.value}>
@@ -98,7 +95,7 @@ export default function PerformanceHero() {
               <div className="text-xs tracking-widest text-white/40 uppercase mt-1">{stat.label}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

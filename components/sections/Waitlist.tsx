@@ -20,6 +20,8 @@ const content = {
     joining: "Joining…",
     join: "Join Waitlist",
     noSpam: "No spam. Unsubscribe anytime.",
+    unavailable: "Sign-ups aren't open yet, so your email was not saved. Please check back soon.",
+    error: "We couldn't save your email. Please try again in a few minutes.",
   },
   es: {
     eyebrow: "Acceso Anticipado",
@@ -34,22 +36,42 @@ const content = {
     joining: "Uniéndote…",
     join: "Unirme",
     noSpam: "Sin spam. Cancela cuando quieras.",
+    unavailable: "El registro aún no está abierto, así que tu correo no se ha guardado. Vuelve a visitarnos pronto.",
+    error: "No pudimos guardar tu correo. Inténtalo de nuevo en unos minutos.",
   },
 };
 
-export default function Waitlist() {
-  const t = content[useLocale()];
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+const WAITLIST_ENDPOINT = process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT;
 
+export default function Waitlist() {
+  const lang = useLocale();
+  const t = content[lang];
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "unavailable">("idle");
+
+  // Success is shown ONLY when the storage endpoint confirms it saved the email.
+  // No endpoint is configured yet (storage is a separate milestone, see
+  // docs/audits/WAITLIST_AUDIT.md), so visitors are told their email was not saved.
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email) return;
+    if (!WAITLIST_ENDPOINT) {
+      setStatus("unavailable");
+      return;
+    }
     setStatus("loading");
-    // Simulate API call — replace with real endpoint
-    await new Promise((r) => setTimeout(r, 900));
-    setStatus("success");
-    setEmail("");
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, lang }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus("success");
+      setEmail("");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -117,6 +139,11 @@ export default function Waitlist() {
                 {status === "loading" ? t.joining : t.join}
               </Button>
             </form>
+          )}
+          {(status === "unavailable" || status === "error") && (
+            <p role="alert" className="text-zinc-400 text-sm mt-4">
+              {status === "unavailable" ? t.unavailable : t.error}
+            </p>
           )}
           <p className="text-zinc-700 text-xs tracking-wide mt-4">
             {t.noSpam}

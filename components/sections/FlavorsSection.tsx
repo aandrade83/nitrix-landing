@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { canImage, type FlavorKey } from "@/lib/seo/images";
 
 const flavors = [
-  { glow: "rgba(255,255,255,0.35)", image: "/images/coco.png" },
-  { glow: "rgba(40,80,255,0.45)", image: "/images/blue.png" },
-  { glow: "rgba(225,10,30,0.55)", image: "/images/black.png" },
-  { glow: "rgba(140,40,220,0.45)", image: "/images/grape.png" },
+  { glow: "rgba(255,255,255,0.35)", key: "coconut" as FlavorKey },
+  { glow: "rgba(40,80,255,0.45)", key: "blue-raspberry" as FlavorKey },
+  { glow: "rgba(225,10,30,0.55)", key: "black-cherry" as FlavorKey },
+  { glow: "rgba(140,40,220,0.45)", key: "grape" as FlavorKey },
 ];
 
 const content = {
@@ -38,8 +40,9 @@ const content = {
 };
 
 export default function FlavorsSection() {
-  const t = content[useLocale()];
-  const items = flavors.map((f, i) => ({ ...f, ...t.flavors[i] }));
+  const lang = useLocale();
+  const t = content[lang];
+  const items = flavors.map((f, i) => ({ ...f, can: canImage(f.key, "plain"), ...t.flavors[i] }));
 
   return (
     <section id="flavors" className="relative py-32 lg:py-44 overflow-hidden">
@@ -65,7 +68,7 @@ export default function FlavorsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {items.map((f, i) => (
             <motion.div
-              key={f.image}
+              key={f.key}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -96,9 +99,13 @@ export default function FlavorsSection() {
                     animationDelay: `${i * 0.4}s`,
                   }}
                 >
-                  <img
-                    src={f.image}
-                    alt={`NitricX ${f.name}`}
+                  {/* next/image serves a resized WebP/AVIF instead of the ~2 MB source PNG; same box, same styles */}
+                  <Image
+                    src={f.can.src}
+                    alt={f.can.alt[lang]}
+                    width={f.can.width}
+                    height={f.can.height}
+                    sizes="180px"
                     style={{
                       height: "100%",
                       maxHeight: "100%",

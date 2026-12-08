@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import type { SiteImage } from "@/lib/seo/images";
 
 export interface BlogPost {
   slug: string;
@@ -17,7 +18,7 @@ const postData: (Pick<BlogPost, "slug" | "date" | "image"> & Record<Locale, Loca
   {
     slug: "why-s7-works",
     date: "2026-06-02",
-    image: "/images/s7_works.png",
+    image: "/images/blog/why-s7-works-nitric-oxide-booster.png",
     en: {
       title: "Why S7® Works: The Science Behind NitricX's Core Formula",
       excerpt:
@@ -38,7 +39,7 @@ const postData: (Pick<BlogPost, "slug" | "date" | "image"> & Record<Locale, Loca
   {
     slug: "functional-beverage-market",
     date: "2026-06-02",
-    image: "/images/market_berverage.png",
+    image: "/images/blog/functional-beverage-market-growth.png",
     en: {
       title: "Why the Functional Beverage Market Keeps Growing",
       excerpt:
@@ -75,4 +76,23 @@ export function formatDate(dateStr: string, lang: Locale): string {
     day: "numeric",
     timeZone: "UTC", // dates are stored as plain YYYY-MM-DD
   });
+}
+
+// Both article covers are 1672×941 renders
+export const BLOG_IMAGE_SIZE = { width: 1672, height: 941 } as const;
+
+// Cover image of every post, with the pages (index + article) where it is rendered
+export function blogImages(): SiteImage[] {
+  return postData.map((p) => ({
+    src: p.image,
+    ...BLOG_IMAGE_SIZE,
+    category: "blog" as const,
+    pages: ["/blog", `/blog/${p.slug}`],
+    alt: { en: p.en.imageAlt, es: p.es.imageAlt },
+  }));
+}
+
+// Publication date of a post (YYYY-MM-DD), shared by every locale
+export function getPostDate(slug: string): string | undefined {
+  return postData.find((p) => p.slug === slug)?.date;
 }

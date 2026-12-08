@@ -2,48 +2,39 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import BlogHero from "@/components/pages/blog/BlogHero";
-import { getPosts, formatDate } from "@/lib/blog";
-import { languageAlternates, localizeHref, type Locale } from "@/lib/i18n/config";
+import { blogImages, getPosts, formatDate } from "@/lib/blog";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
+import JsonLd from "@/components/seo/JsonLd";
+import { webPageGraph } from "@/lib/seo/jsonld";
+import { staticPageMetadata } from "@/lib/seo/metadata";
+import { pageText } from "@/lib/seo/pages";
 import { resolveLocale } from "@/lib/i18n/server";
-
-const meta: Record<Locale, Metadata> = {
-  en: {
-    title: "Blog — NitricX",
-    description:
-      "Science-backed deep dives into the ingredients, mechanisms, and research behind NitricX. Understand what you put in your body.",
-    openGraph: {
-      title: "NitricX Blog — Science. Performance. No Fluff.",
-      description:
-        "Deep dives into the ingredients, mechanisms, and research behind NitricX.",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "NitricX Blog" }],
-    },
-  },
-  es: {
-    title: "Blog — NitricX",
-    description:
-      "Análisis respaldados por la ciencia sobre los ingredientes, mecanismos e investigación detrás de NitricX. Entiende lo que pones en tu cuerpo.",
-    openGraph: {
-      title: "Blog NitricX — Ciencia. Rendimiento. Sin Relleno.",
-      description:
-        "Análisis a fondo de los ingredientes, mecanismos e investigación detrás de NitricX.",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Blog NitricX" }],
-    },
-  },
-};
 
 const readArticle: Record<Locale, string> = { en: "Read article", es: "Leer artículo" };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
-  const lang = await resolveLocale(params);
-  return { ...meta[lang], alternates: { canonical: `/${lang}/blog`, ...languageAlternates("/blog") } };
+  return staticPageMetadata("blog", await resolveLocale(params));
 }
 
 export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
   const lang = await resolveLocale(params);
   const posts = getPosts(lang);
+  const t = pageText.blog[lang];
+  const graph = webPageGraph({
+    lang,
+    path: "/blog",
+    name: t.title,
+    description: t.description,
+    breadcrumbs: [
+      { name: pageText.home[lang].crumb, path: "/" },
+      { name: t.crumb, path: "/blog" },
+    ],
+    images: blogImages(),
+  });
 
   return (
     <>
+      <JsonLd data={graph} />
       <div className="noise" aria-hidden="true" />
       <BlogHero lang={lang} />
 

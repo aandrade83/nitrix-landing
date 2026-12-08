@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { reveal } from "@/components/ui/reveal";
 
 const content = {
   en: {
@@ -35,26 +35,22 @@ export default function IngredientsHero() {
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 w-full">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-eyebrow flex items-center gap-3 mb-6">
+        <div style={reveal({ y: 20, duration: 0.6 })} className="reveal-up text-eyebrow flex items-center gap-3 mb-6">
           <span className="w-8 h-px bg-crimson" /> {t.eyebrow}
-        </motion.div>
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-          className="text-display text-6xl md:text-8xl lg:text-[9vw] max-w-4xl"
+        </div>
+        <h1
+          style={reveal({ y: 30, duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] })}
+          className="reveal-up text-display text-6xl md:text-8xl lg:text-[9vw] max-w-4xl"
         >
           {t.titleA}<br />
           <span className="metallic">{t.titleB}</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35 }}
-          className="mt-8 max-w-xl text-white/60 text-lg leading-relaxed"
+        </h1>
+        <p
+          style={reveal({ y: 20, duration: 0.8, delay: 0.35 })}
+          className="reveal-up mt-8 max-w-xl text-white/60 text-lg leading-relaxed"
         >
           {t.body}
-        </motion.p>
+        </p>
       </div>
     </section>
   );
