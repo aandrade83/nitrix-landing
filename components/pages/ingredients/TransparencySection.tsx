@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { localizeHref } from "@/lib/i18n/config";
+import { TRADEMARK, TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
@@ -14,11 +15,11 @@ const content = {
       { icon: "🔬", title: "Clinically Researched", body: "The S7® Blend is backed by peer-reviewed, double-blind clinical research, not marketing copy." },
       { icon: "📋", title: "Full Label Disclosure", body: "Every ingredient listed with its exact dose. No 'proprietary blend' hiding underdosed actives." },
       { icon: "🌿", title: "Plant-Based Only", body: "Zero synthetic stimulants. Zero artificial colors or dyes. 100% plant-derived active ingredients." },
-      { icon: "✅", title: "Trademarked Formula", body: "NITRIC X™ is a USPTO-registered trademark. The formula is protected intellectual property." },
+      { icon: "✅", title: "Brand Protection", body: `A U.S. trademark application for ${TRADEMARK_DISPLAY} is pending before the USPTO (Serial No. ${TRADEMARK.serialNumber}).` },
     ],
     waitlist: "Join the Waitlist →",
     performance: "See Performance Benefits",
-    legal: "S7® is a registered trademark of VDF FutureCeuticals, Inc. and is protected by US Patent Nos. 9,615,596 and 10,080,375. NITRIC X™ and related marks are trademarks of Palumbo Arosemena Holdings LLC. All formulation data is provided for informational purposes. These statements have not been evaluated by the Food and Drug Administration.",
+    legal: "S7® is a registered trademark of VDF FutureCeuticals, Inc. and is protected by US Patent Nos. 9,615,596 and 10,080,375. NITRICX™ and related marks are trademarks of Palumbo Arosemena Holdings LLC. All formulation data is provided for informational purposes. These statements have not been evaluated by the Food and Drug Administration.",
   },
   es: {
     eyebrow: "Nuestra Garantía",
@@ -28,11 +29,11 @@ const content = {
       { icon: "🔬", title: "Clínicamente Investigado", body: "El S7® Blend está respaldado por investigación clínica doble ciego y revisada por pares, no por textos de marketing." },
       { icon: "📋", title: "Etiqueta Completa", body: "Cada ingrediente listado con su dosis exacta. Sin \"mezclas patentadas\" que oculten activos subdosificados." },
       { icon: "🌿", title: "Solo a Base de Plantas", body: "Cero estimulantes sintéticos. Cero colorantes artificiales. 100% ingredientes activos de origen vegetal." },
-      { icon: "✅", title: "Fórmula Registrada", body: "NITRIC X™ es una marca registrada ante la USPTO. La fórmula es propiedad intelectual protegida." },
+      { icon: "✅", title: "Protección de Marca", body: `La solicitud de registro de marca ${TRADEMARK_DISPLAY} se encuentra en trámite ante la USPTO (Solicitud N.º ${TRADEMARK.serialNumber}).` },
     ],
     waitlist: "Únete a la Lista de Espera →",
     performance: "Ver Beneficios de Rendimiento",
-    legal: "S7® es una marca registrada de VDF FutureCeuticals, Inc. y está protegida por las patentes estadounidenses N.º 9,615,596 y 10,080,375. NITRIC X™ y las marcas relacionadas son marcas comerciales de Palumbo Arosemena Holdings LLC. Todos los datos de formulación se ofrecen con fines informativos. Estas declaraciones no han sido evaluadas por la Administración de Alimentos y Medicamentos (FDA).",
+    legal: "S7® es una marca registrada de VDF FutureCeuticals, Inc. y está protegida por las patentes estadounidenses N.º 9,615,596 y 10,080,375. NITRICX™ y las marcas relacionadas son marcas comerciales de Palumbo Arosemena Holdings LLC. Todos los datos de formulación se ofrecen con fines informativos. Estas declaraciones no han sido evaluadas por la Administración de Alimentos y Medicamentos (FDA).",
   },
 };
 

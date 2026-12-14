@@ -88,13 +88,13 @@ export const pageText: Record<StaticPageKey, Record<Locale, PageText>> = {
     en: {
       title: "Investor Relations | NitricX",
       description:
-        "NitricX is a premium plant-powered performance drink targeting the $24B global energy drink market. Trademarked formula, industry partnerships, and full retail distribution pipeline.",
+        "NitricX is a premium plant-powered performance drink targeting the $24B global energy drink market. Pending U.S. trademark application, industry partnerships, and full retail distribution pipeline.",
       crumb: "Investors",
     },
     es: {
       title: "Relación con Inversionistas | NitricX",
       description:
-        "NitricX es una bebida premium de rendimiento a base de plantas enfocada en el mercado global de bebidas energéticas de $24B. Fórmula registrada, alianzas en la industria y una red completa de distribución minorista.",
+        "NitricX es una bebida premium de rendimiento a base de plantas enfocada en el mercado global de bebidas energéticas de $24B. Solicitud de marca en trámite en EE. UU., alianzas en la industria y una red completa de distribución minorista.",
       crumb: "Inversionistas",
     },
   },

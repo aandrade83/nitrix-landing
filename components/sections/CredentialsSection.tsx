@@ -2,37 +2,38 @@
 
 import { motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { TRADEMARK_DISPLAY, trademarkLinkProps, trademarkText } from "@/lib/trademark";
 
 const content = {
   en: {
     eyebrow: "Credentials",
     titleA: "Built on",
     titleB: "verified ground.",
-    body: "Trademarked. Award-winning ingredients. Backed by industry-leading beverage partners and a full retail distribution stack.",
+    body: "U.S. trademark application filed. Award-winning ingredients. Backed by industry-leading beverage partners and a full retail distribution stack.",
     badges: [
-      { tag: "USPTO", title: "NITRIC X™", sub: "Registered Trademark", detail: "License №99382778 · Filed 09 / 09 / 2025" },
+      { tag: "USPTO", title: TRADEMARK_DISPLAY, sub: trademarkText.en.status, detail: trademarkText.en.serial, link: trademarkText.en.viewRecord },
       { tag: "S7®", title: "Best New Ingredient", sub: "Food Matters Live Awards", detail: "2019 Winner · Sponsored by AB Mauri" },
       { tag: "NIE", title: "Awards Winner", sub: "Nutrition Industry Executive", detail: "2019 · Plant-based performance category" },
       { tag: "FDA", title: "Plant-Powered", sub: "Non-Nitrate · Stimulant-Free", detail: "Clinically researched S7® formulation" },
     ],
     partners: "Production & Partners",
     retail: "Targeted Retail Distribution",
-    legal: "NITRIC X™ is a trademark of Palumbo Arosemena Holdings LLC, registered before the United States Patent and Trademark Office. S7® is a registered trademark of VDF FutureCeuticals, Inc. Production and distribution managed in partnership with Power Brands Beverage Specialists (Van Nuys, CA) and formulation services by Pro-Liquitech / Flavorman (Louisville, KY).",
+    legal: `${trademarkText.en.legal} S7® is a registered trademark of VDF FutureCeuticals, Inc. Production and distribution managed in partnership with Power Brands Beverage Specialists (Van Nuys, CA) and formulation services by Pro-Liquitech / Flavorman (Louisville, KY).`,
   },
   es: {
     eyebrow: "Credenciales",
     titleA: "Construida sobre",
     titleB: "bases verificadas.",
-    body: "Marca registrada. Ingredientes premiados. Respaldada por socios líderes de la industria de bebidas y una estructura completa de distribución minorista.",
+    body: "Solicitud de marca presentada en EE. UU. Ingredientes premiados. Respaldada por socios líderes de la industria de bebidas y una estructura completa de distribución minorista.",
     badges: [
-      { tag: "USPTO", title: "NITRIC X™", sub: "Marca Registrada", detail: "Licencia №99382778 · Presentada 09 / 09 / 2025" },
+      { tag: "USPTO", title: TRADEMARK_DISPLAY, sub: trademarkText.es.status, detail: trademarkText.es.serial, link: trademarkText.es.viewRecord },
       { tag: "S7®", title: "Mejor Ingrediente Nuevo", sub: "Food Matters Live Awards", detail: "Ganador 2019 · Patrocinado por AB Mauri" },
       { tag: "NIE", title: "Ganador de Premios", sub: "Nutrition Industry Executive", detail: "2019 · Categoría de rendimiento a base de plantas" },
       { tag: "FDA", title: "A Base de Plantas", sub: "Sin Nitratos · Sin Estimulantes", detail: "Fórmula S7® clínicamente investigada" },
     ],
     partners: "Producción y Socios",
     retail: "Distribución Minorista Objetivo",
-    legal: "NITRIC X™ es una marca comercial de Palumbo Arosemena Holdings LLC, registrada ante la Oficina de Patentes y Marcas de los Estados Unidos. S7® es una marca registrada de VDF FutureCeuticals, Inc. La producción y distribución se gestionan en alianza con Power Brands Beverage Specialists (Van Nuys, CA) y los servicios de formulación con Pro-Liquitech / Flavorman (Louisville, KY).",
+    legal: `${trademarkText.es.legal} S7® es una marca registrada de VDF FutureCeuticals, Inc. La producción y distribución se gestionan en alianza con Power Brands Beverage Specialists (Van Nuys, CA) y los servicios de formulación con Pro-Liquitech / Flavorman (Louisville, KY).`,
   },
 };
 
@@ -41,7 +42,8 @@ const partners = ["POWER BRANDS", "FLAVORMAN", "FUTURECEUTICALS", "REPUBLIC BANK
 const retailers = ["WALMART", "COSTCO", "WHOLE FOODS", "TRADER JOE'S", "ALBERTSONS", "SAFEWAY", "WALGREENS", "7-ELEVEN", "TESCO", "AMPM"];
 
 export default function CredentialsSection() {
-  const t = content[useLocale()];
+  const lang = useLocale();
+  const t = content[lang];
 
   return (
     <section id="credentials" className="relative py-20 md:py-32 lg:py-44 overflow-hidden">
@@ -87,7 +89,18 @@ export default function CredentialsSection() {
               </div>
               <h3 className="text-xl font-bold tracking-tight">{b.title}</h3>
               <div className="mt-1 text-sm text-white/65">{b.sub}</div>
-              <div className="mt-6 pt-4 border-t border-white/10 text-[11px] tracking-wide text-white/40 leading-relaxed">{b.detail}</div>
+              <div className="mt-6 pt-4 border-t border-white/10 text-[11px] tracking-wide text-white/40 leading-relaxed">
+                {b.detail}
+                {"link" in b && b.link && (
+                  <a
+                    {...trademarkLinkProps}
+                    className="mt-1 block text-white/55 underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-crimson/60 transition-colors"
+                  >
+                    {b.link} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">{lang === "es" ? " (se abre en una pestaña nueva)" : " (opens in a new tab)"}</span>
+                  </a>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>
