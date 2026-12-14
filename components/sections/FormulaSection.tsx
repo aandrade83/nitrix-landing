@@ -21,7 +21,7 @@ const content = {
       { k: "Citric Acid", v: "0.50 g" },
       { k: "S7® Blend", v: "50 mg" },
     ],
-    legal: "S7® is a registered trademark of VDF FutureCeuticals, Inc. NitricX® and the X mark are trademarks of Palumbo Arosemena Holdings LLC.",
+    legal: "S7® is a registered trademark of VDF FutureCeuticals, Inc. NITRICX™ and the X mark are trademarks of Palumbo Arosemena Holdings LLC.",
   },
   es: {
     plantsAlt: "Los siete ingredientes vegetales del S7®: grano de café verde, té verde, cúrcuma, cereza ácida, arándano, brócoli y kale",
@@ -38,7 +38,7 @@ const content = {
       { k: "Ácido Cítrico", v: "0.50 g" },
       { k: "S7® Blend", v: "50 mg" },
     ],
-    legal: "S7® es una marca registrada de VDF FutureCeuticals, Inc. NitricX® y la marca X son marcas comerciales de Palumbo Arosemena Holdings LLC.",
+    legal: "S7® es una marca registrada de VDF FutureCeuticals, Inc. NITRICX™ y la marca X son marcas comerciales de Palumbo Arosemena Holdings LLC.",
   },
 };
 
