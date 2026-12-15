@@ -10,6 +10,7 @@ import { siteGraph } from "@/lib/seo/jsonld";
 import { staticPageMetadata } from "@/lib/seo/metadata";
 import { BRAND, SITE_URL } from "@/lib/seo/site";
 import { resolveLocale } from "@/lib/i18n/server";
+import { showDocumentsInNavigation } from "@/lib/documents";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,15 +44,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = await resolveLocale(params);
+  // Server-side decision (lib/documents.ts); only the boolean reaches the client Navbar
+  const showDocuments = showDocumentsInNavigation();
 
   return (
     <html lang={lang} className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen flex flex-col bg-ink text-foreground antialiased">
         <JsonLd data={siteGraph(lang)} />
         <LocaleProvider lang={lang}>
-          <Navbar />
+          <Navbar showDocuments={showDocuments} />
           <main className="flex-1">{children}</main>
-          <Footer lang={lang} />
+          <Footer lang={lang} showDocuments={showDocuments} />
         </LocaleProvider>
       </body>
     </html>

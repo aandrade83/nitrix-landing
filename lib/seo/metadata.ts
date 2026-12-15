@@ -21,6 +21,8 @@ export interface PageSeo {
   publishedTime?: string;
   /** Pages that must stay out of search (e.g. investors) */
   noindex?: boolean;
+  /** With `noindex`: let crawlers follow the page's links ("noindex, follow"). Default: nofollow. */
+  follow?: boolean;
 }
 
 const defaultImageAlt: Record<Locale, string> = {
@@ -67,7 +69,7 @@ export function buildPageMetadata(seo: PageSeo): Metadata {
       images: [{ url: image.url, alt: image.alt }],
     },
     robots: seo.noindex
-      ? { index: false, follow: false }
+      ? { index: false, follow: seo.follow === true }
       : {
           index: true,
           follow: true,
@@ -76,8 +78,15 @@ export function buildPageMetadata(seo: PageSeo): Metadata {
   };
 }
 
-/** Metadata for one of the static pages, from the approved texts in ./pages */
-export function staticPageMetadata(key: StaticPageKey, lang: Locale): Metadata {
+/**
+ * Metadata for one of the static pages, from the approved texts in ./pages.
+ * `noindex` / `follow` cover pages with their own indexing policy (Documents: "noindex, follow").
+ */
+export function staticPageMetadata(
+  key: StaticPageKey,
+  lang: Locale,
+  options: { noindex?: boolean; follow?: boolean } = {}
+): Metadata {
   const t = pageText[key][lang];
   const social = socialText[key]?.[lang];
   return buildPageMetadata({
@@ -88,6 +97,7 @@ export function staticPageMetadata(key: StaticPageKey, lang: Locale): Metadata {
     description: t.description,
     socialTitle: social?.title,
     socialDescription: social?.description,
-    noindex: key === "investors",
+    noindex: key === "investors" || options.noindex === true,
+    follow: options.follow,
   });
 }

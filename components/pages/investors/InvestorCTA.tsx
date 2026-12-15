@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
@@ -11,6 +12,7 @@ const content = {
     body: "NitricX is seeking strategic investment partners to accelerate our retail launch and international expansion. Request our full investor memorandum and financial projections below.",
     deck: "Request Investor Deck →",
     call: "Schedule a Call",
+    documents: "View Investor Documents",
     contact: "Contact",
     ir: "Investor Relations",
     entity: "Legal Entity",
@@ -23,6 +25,7 @@ const content = {
     body: "NitricX busca socios de inversión estratégicos para acelerar nuestro lanzamiento minorista y nuestra expansión internacional. Solicita a continuación nuestro memorando completo para inversionistas y las proyecciones financieras.",
     deck: "Solicitar Presentación para Inversionistas →",
     call: "Agendar una Llamada",
+    documents: "Consultar documentos para inversionistas",
     contact: "Contacto",
     ir: "Relación con Inversionistas",
     entity: "Entidad Legal",
@@ -30,7 +33,9 @@ const content = {
   },
 };
 
-export default function InvestorCTA() {
+// `documentsHref` is set by the page only while published investor documents exist
+// (lib/documents.ts), so the call to action never leads to an empty section.
+export default function InvestorCTA({ documentsHref }: { documentsHref?: string }) {
   const t = content[useLocale()];
 
   return (
@@ -58,7 +63,7 @@ export default function InvestorCTA() {
             {t.body}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-16">
             <a
               href="mailto:management@nitricx.com"
               className="btn-primary"
@@ -71,6 +76,11 @@ export default function InvestorCTA() {
             >
               {t.call}
             </a>
+            {documentsHref && (
+              <Link href={documentsHref} className="btn-ghost">
+                {t.documents}
+              </Link>
+            )}
           </div>
 
           {/* Contact block */}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPostDate, postSlugs } from "@/lib/blog";
 import { locales } from "@/lib/i18n/config";
+import { isDocumentsPageIndexable } from "@/lib/documents";
 import { indexableRoutes } from "@/lib/seo/routes";
 import { absoluteUrl, hreflangMap, localizedPath } from "@/lib/seo/site";
 
@@ -10,7 +11,7 @@ import { absoluteUrl, hreflangMap, localizedPath } from "@/lib/seo/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = postSlugs.map(getPostDate).filter(Boolean).sort().at(-1);
 
-  return indexableRoutes().flatMap((path) => {
+  return indexableRoutes({ documents: isDocumentsPageIndexable() }).flatMap((path) => {
     const slug = path.startsWith("/blog/") ? path.slice("/blog/".length) : undefined;
     const lastModified = slug ? getPostDate(slug) : path === "/blog" ? latestPost : undefined;
 

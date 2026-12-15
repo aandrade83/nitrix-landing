@@ -33,7 +33,7 @@ inside Docker** (see `Dockerfile`), so validate a release candidate against a co
 ```bash
 docker build --build-arg NEXT_PUBLIC_SITE_URL=https://www.nitricx.com -t app-nitricx:candidate-local .
 docker run -d --rm --name nitricx-web-candidate -p 127.0.0.1:3101:3000 app-nitricx:candidate-local
-BASE_URL=http://127.0.0.1:3101 npm run test:seo      # 88 passed
+BASE_URL=http://127.0.0.1:3101 npm run test:seo      # 124 passed, 2 skipped (with the PPM in public/)
 docker stop nitricx-web-candidate
 ```
 
@@ -58,3 +58,17 @@ release-readiness decisions.)
   checks pick them up from `sitemap.xml`, so no test needs to change.
 - New historical URLs to retire go in `lib/seo/legacy.ts`. Add one example to `WIX_LEGACY` in
   `tests/seo/http-status.spec.ts`.
+
+## Documents center (DOC-001)
+
+`tests/seo/documents.spec.ts` and `tests/e2e/documents.spec.ts` follow the catalog in
+`lib/documents.ts`. With the published PPM they open and download the real PDF, check that the
+bytes served are identical to the approved file (SHA-256), the `X-Robots-Tag: noindex` header,
+the `noindex, follow` page policy, the navigation links and that no PDF is requested on page load.
+If no resource were published, the PDF checks would be skipped and the empty state checked instead.
+
+The PDF (`public/documents/nitricx-prospectus-investment-agreement.pdf`) and its cover are kept
+out of git with `.git/info/exclude` until publication is authorized, so a copy made with
+`git ls-files -co --exclude-standard` (clean copy, Docker context) does **not** include them:
+copy both files into it by hand, or the build fails on purpose (`lib/documents.ts` checks that
+every published file exists and matches its size and SHA-256).

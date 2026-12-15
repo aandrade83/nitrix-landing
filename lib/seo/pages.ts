@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 // Per-page, per-language document metadata. Every text below comes from copy that was
 // already approved on the site (previous titles, descriptions and Open Graph titles);
 // the changes are structural: one brand mention per title, unique titles per page.
-export type StaticPageKey = "home" | "performance" | "ingredients" | "about" | "blog" | "investors";
+export type StaticPageKey = "home" | "performance" | "ingredients" | "about" | "blog" | "investors" | "documents";
 
 export interface PageText {
   /** Full document title (used as-is, no template) */
@@ -98,6 +98,21 @@ export const pageText: Record<StaticPageKey, Record<Locale, PageText>> = {
       crumb: "Inversionistas",
     },
   },
+  // DOC-001: texts specified in the Documents & Resources ticket
+  documents: {
+    en: {
+      title: "Documents & Resources | NitricX",
+      description:
+        "Explore our corporate documentation and investor resources. Click on any document to view it or download a copy for your records.",
+      crumb: "Documents",
+    },
+    es: {
+      title: "Documentos y Recursos | NitricX",
+      description:
+        "Consulta nuestra documentación corporativa y recursos para inversionistas. Selecciona cualquier documento para visualizarlo o descargar una copia.",
+      crumb: "Documentos",
+    },
+  },
 };
 
 // Open Graph / X titles + descriptions that were already approved and differ from the document ones
@@ -161,4 +176,5 @@ export const pagePath: Record<StaticPageKey, string> = {
   about: "/about",
   blog: "/blog",
   investors: "/investors",
+  documents: "/documents",
 };

@@ -20,6 +20,7 @@ const content = {
       { label: "Performance", href: "/performance" },
       { label: "Ingredients", href: "/ingredients" },
       { label: "Investors", href: "/investors" },
+      { label: "Documents", href: "/documents" },
       { label: "Blog", href: "/blog" },
       { label: "About", href: "/about" },
     ],
@@ -34,6 +35,7 @@ const content = {
       { label: "Rendimiento", href: "/performance" },
       { label: "Ingredientes", href: "/ingredients" },
       { label: "Inversionistas", href: "/investors" },
+      { label: "Documentos", href: "/documents" },
       { label: "Blog", href: "/blog" },
       { label: "Nosotros", href: "/about" },
     ],
@@ -91,7 +93,9 @@ function LanguageSwitcher({
   );
 }
 
-export default function Navbar() {
+// `showDocuments` comes from lib/documents.ts (server): the Documents link can stay hidden
+// until the first resource is published (DOC-001 §14).
+export default function Navbar({ showDocuments = false }: { showDocuments?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   // The drawer is tied to the path it was opened on, so any navigation closes it
@@ -100,7 +104,9 @@ export default function Navbar() {
   const closeMenu = () => setOpenOn(null);
   const lang = useLocale();
   const t = content[lang];
-  const navLinks = t.links.map((link) => ({ ...link, href: localizeHref(lang, link.href) }));
+  const navLinks = t.links
+    .filter((link) => showDocuments || link.href !== "/documents")
+    .map((link) => ({ ...link, href: localizeHref(lang, link.href) }));
   // Waitlist lives on the home page; a bare "#waitlist" did nothing on other pages
   const waitlistHref = `${localizeHref(lang, "/")}#waitlist`;
 
@@ -137,7 +143,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden md:flex items-center gap-6 lg:gap-8" role="list">
+          {/* With the sixth link (Documents) the Spanish labels need tighter spacing below 1280px
+              to keep clear of the logo and language switcher; otherwise the original spacing */}
+          <ul
+            className={`hidden md:flex items-center ${showDocuments ? "gap-3 lg:gap-5 xl:gap-8" : "gap-6 lg:gap-8"}`}
+            role="list"
+          >
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
