@@ -8,6 +8,7 @@ const content = {
       { label: "Performance", href: "/performance" },
       { label: "Ingredients", href: "/ingredients" },
       { label: "Investors", href: "/investors" },
+      { label: "Documents", href: "/documents" },
       { label: "About", href: "/about" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "mailto:management@nitricx.com" },
@@ -21,6 +22,7 @@ const content = {
       { label: "Rendimiento", href: "/performance" },
       { label: "Ingredientes", href: "/ingredients" },
       { label: "Inversionistas", href: "/investors" },
+      { label: "Documentos", href: "/documents" },
       { label: "Nosotros", href: "/about" },
       { label: "Blog", href: "/blog" },
       { label: "Contacto", href: "mailto:management@nitricx.com" },
@@ -34,9 +36,10 @@ const content = {
 const linkClass =
   "text-xs tracking-wide text-zinc-600 hover:text-zinc-400 transition-colors duration-200 uppercase";
 
-export default function Footer({ lang }: { lang: Locale }) {
+export default function Footer({ lang, showDocuments = false }: { lang: Locale; showDocuments?: boolean }) {
   const year = new Date().getFullYear();
   const t = content[lang];
+  const links = t.links.filter((link) => showDocuments || link.href !== "/documents");
   const tm = trademarkText[lang];
 
   return (
@@ -57,7 +60,7 @@ export default function Footer({ lang }: { lang: Locale }) {
         {/* Nav links */}
         <nav aria-label="Footer navigation">
           <ul className="flex flex-wrap justify-center gap-6" role="list">
-            {t.links.map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 {link.href.startsWith("mailto:") ? (
                   // Public contact address, already published on the Investors page

@@ -10,6 +10,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import { webPageGraph } from "@/lib/seo/jsonld";
 import { staticPageMetadata } from "@/lib/seo/metadata";
 import { pageText } from "@/lib/seo/pages";
+import { categoryAnchor, hasPublicResources } from "@/lib/documents";
+import { localizeHref } from "@/lib/i18n/config";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/investors">): Promise<Metadata> {
   return staticPageMetadata("investors", await resolveLocale(params));
@@ -38,7 +40,11 @@ export default async function InvestorsPage({ params }: PageProps<"/[lang]/inves
       <DifferentiatorSection />
       <RoadmapSection />
       <PartnersSection />
-      <InvestorCTA />
+      <InvestorCTA
+        documentsHref={
+          hasPublicResources("investor") ? `${localizeHref(lang, "/documents")}#${categoryAnchor("investor")}` : undefined
+        }
+      />
     </>
   );
 }

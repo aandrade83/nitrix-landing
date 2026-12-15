@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { documentRobotsHeaders } from "./lib/documents";
 
 // Images renamed to descriptive, SEO-friendly paths. The old URLs were public in
 // production, so they redirect permanently (308) to keep links and any index signals.
@@ -33,6 +34,9 @@ const nextConfig: NextConfig = {
       { source: "/video.mp4", headers: cache },
       { source: "/video-poster.webp", headers: cache },
       { source: "/og-image.jpg", headers: cache },
+      // Documents center (DOC-001): X-Robots-Tag for document files and covers, from the
+      // catalog policy in lib/documents.ts (investor documents: noindex). Not access control.
+      ...documentRobotsHeaders(),
     ];
   },
   async redirects() {
