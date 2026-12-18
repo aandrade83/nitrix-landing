@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
-import { trademarkText } from "@/lib/trademark";
+import { TRADEMARK, trademarkText } from "@/lib/trademark";
 
 const content = {
   en: {
@@ -53,6 +53,8 @@ export default function Footer({ lang, showDocuments = false }: { lang: Locale; 
           aria-label={t.home}
         >
           NITRIC<span className="text-crimson">X</span>
+          {/* Trademark symbol: small and discreet, top-aligned with the cap height; inherits colour and hover. The negative right margin cancels its width, so the header and footer layout does not move */}
+          <span className="relative -top-[0.85em] ml-[0.05em] -mr-[0.95em] text-[0.45em] font-medium tracking-normal">{TRADEMARK.symbol}</span>
         </Link>
 
         {/* Nav links */}

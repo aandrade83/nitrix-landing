@@ -316,7 +316,7 @@ Estado auditado en producción el 2026-12-16:
 | 8 | FormulaSection e Ingredients tienen el nombre de la LLC escrito a mano | Bajo (mantenimiento) | Se pueden migrar a `TRADEMARK.owner` en un ticket menor |
 | 9 | `tests/README.md` desactualizado (PDF fuera de git, conteos) | — | **Resuelto (§13.4)** |
 | 10 | Validación en Docker y Rich Results Test | Medio antes del despliegue | Docker local: **hecho (§13.5)**. Pendiente en AWS con la imagen candidata del servidor (`DEPLOY_RUNBOOK.md`) y Rich Results Test tras el despliegue (§10) |
-| 12 | Logo, favicons, OG image, latas y póster del video muestran **®** (§13.3) | **Alto (legal)** al publicarse junto a una solicitud pendiente | Decisión del CTO sobre el inventario de §13.3. No se modificó ningún archivo gráfico |
+| 12 | Logo, favicons, OG image y latas mostraban **®** (§13.3) | — | **Resuelto (§14).** Queda pendiente el arte de producción de las latas físicas, fuera del sitio (§14.5) |
 | 11 | `node_modules` en OneDrive corrupto | Entorno local | Reinstalar fuera de OneDrive o seguir validando en una copia limpia |
 
 ---
@@ -334,7 +334,7 @@ Estado auditado en producción el 2026-12-16:
 **Antes de desplegar** (no bloquea el PR):
 
 1. Repetir la suite contra la imagen candidata construida en el servidor (`DEPLOY_RUNBOOK.md`).
-2. Decisión del CTO sobre el inventario gráfico (§13.3), en especial el **®** del logo, los favicons y la OG image.
+2. Inventario gráfico: corregido (§14). Después del despliegue, comprobar la vista previa de los enlaces compartidos (la caché de Open Graph de redes sociales puede tardar en renovar la OG image) y el favicon en los resultados de Google.
 
 Merge y despliegue quedan pendientes de autorización expresa.
 
@@ -379,7 +379,7 @@ No hay ningún ® ni «registered» para NITRICX, ni referencias al trademark an
 
 ### 13.3 Inventario gráfico de la marca (para aprobación del CTO)
 
-Revisión visual de cada recurso. **No se modificó ningún archivo gráfico.**
+Revisión visual de cada recurso. En esta revisión no se modificó ningún archivo gráfico. **Actualización:** el CTO aprobó las correcciones y quedaron aplicadas en §14, que tiene el inventario final.
 
 | Recurso | Dónde se usa | Marca visible | Símbolo | Recomendación |
 |---|---|---|---|---|
@@ -433,3 +433,90 @@ Además de las capturas de §8 (regeneradas):
 | `about-{en,es}-founder-{desktop,mobile}.png` | Biografía con «organized in / constituida en» y la visión con NITRICX™ |
 | `tm-{performance,ingredients}-{en,es}-{desktop,mobile}.png`, `tm-{blog,investors}-{en,es}-desktop.png` | Introducciones con NITRICX™ |
 | `generated-metadata-jsonld.json` | Metadata y JSON-LD finales (title de la home con NITRICX™) |
+
+---
+
+## 14. Consistencia gráfica del trademark (2026-12-17, aprobada por el CTO)
+
+Autorización: ™ discreto en el logo HTML; ® → ™ en el logo PNG, la OG image, las latas, las etiquetas de sabor y el póster; eliminar ® de los favicons. Sin cambios en el video, el PPM, las marcas de terceros ni los archivos antiguos.
+
+### 14.1 Archivos fuente
+
+No hay archivos de diseño editables (PSD, AI, SVG, Figma) en el proyecto ni en `D:\OneDrive\Documents\PROJECTS\NITRICX\source`. Esa carpeta solo tiene PNG aplanados de 1122×1402 (`black`, `blueberry`, `coconut`, `grape`, que también llevan ®), `plants.png`, `Ideas.png`, el PDF del PPM y videos. Por eso se editaron los recursos publicados a nivel de píxel. **No se regeneró ninguna imagen con IA.** La carpeta `source` no se modificó.
+
+### 14.2 Método
+
+Herramienta local con `sharp`, que ya forma parte de las dependencias. No se añadió nada al repositorio. Para cada marca:
+
+1. **Detección:** se buscan los píxeles que contrastan con el fondo dentro de una caja ajustada al ®. De ahí salen el centro, el diámetro y el color exacto del ® original.
+2. **Borrado:** solo se rellena el disco del ® más un margen de 1,5 a 6 px para cubrir el antialiasing y la sombra. En las latas, con gotas y textura metálica, se usa **clonado sin costuras** (Poisson): la textura sale de una zona limpia de la misma columna de la lata y los colores se ajustan al borde. En los fondos lisos (logo, insignias y favicons) se usa un relleno armónico del degradado. Si el disco tocaba otro elemento, como la X blanca, se limitó para no tomar su color.
+3. **™:** se dibuja en el color medido del ®, alineado arriba a la izquierda con él y con un ancho del 90 % de su diámetro. En las latas y el póster se usa Segoe UI Semilight, porque su trazo coincide con el anillo fino del ®. En las marcas de 11 a 16 px (logo PNG, insignias y OG image) se usa Arial, para que siga siendo legible.
+
+Verificación automática con los originales de `HEAD`:
+
+| Recurso | Dimensiones y canales | Alfa | Píxeles cambiados (Δ>2) | Zona cambiada |
+|---|---|---|---|---|
+| 4 latas `nitricx-*-12-oz-can.png` (1024×1536, RGBA) | Iguales | Idéntico | 715–1036 por lata | Solo el disco del ® (unos 35×35 px) |
+| 4 etiquetas `*-flavor-label.png` (RGBA) | Iguales | Idéntico | 981–1053 por imagen | Solo los dos ® (lata e insignia) |
+| `nitricx-performance-drink-12-oz-can.png` (1122×1402, RGB) | Iguales | — | 405 | `[862,353]–[884,376]` |
+| `nitricx-logo.png` (239×239) | Iguales | Idéntico | 312 | `[205,72]–[225,90]` |
+| `app/icon2.png` 512, `icon1.png` 192, `apple-icon.png` 180 | Iguales | Idéntico | 1396 / 203 / 156 | Solo el área del ® |
+| `app/favicon.ico` (16, 32 y 48 px) | Iguales | — | — | Los 3 fotogramas se regeneraron desde el `icon2.png` corregido con Lanczos, el mismo método con el que se hicieron los originales (diferencia media frente al original menor de 2,5/255). Así se evitó retocar a mano un ® de 3 px sobre el borde semitransparente |
+| `public/og-image.jpg` (1200×630) | Iguales | — | Recodificación JPEG | Calidad 97 con croma 4:4:4: **50,3 dB** de PSNR solo por la recodificación, sin pérdida visible. Pasa de 120 KB a 242 KB |
+
+Los PNG se guardaron sin pérdida y pesan entre un 4 % y un 36 % menos por la compresión. La calidad no cambia.
+
+### 14.3 Logo HTML (navbar y footer)
+
+`NITRIC<span>X</span>` + `<span>™</span>` (`TRADEMARK.symbol`): el símbolo mide un 45 % del tamaño del logotipo, tiene peso medio, se alinea con la altura de las mayúsculas y hereda el color y el hover. Un margen derecho negativo anula su ancho, así que **la maquetación de la cabecera y del footer no se mueve** (el menú de escritorio quedaba desplazado unos 4 px en la primera versión; está corregido y se puede comparar en las capturas). Se actualizó `tests/e2e/identity.spec.ts`, que ahora espera «NITRICX™».
+
+### 14.4 Video del hero y póster (solo revisión)
+
+Se revisaron el póster `video-poster.webp` (1280×720) y fotogramas de `video.mp4` (1280×720, 10 s) ampliados sobre la lata. La lata es una representación generada en la que **no se puede leer ningún símbolo**: ni ® ni ™, y ni siquiera el texto completo de la marca. **No requiere cambios.** Se observa además una pequeña marca de agua de herramienta de generación (✦) en la esquina inferior derecha del video. No es un tema de trademark; se deja anotado para el CTO.
+
+### 14.5 Inventario final
+
+| Recurso | Antes | Ahora |
+|---|---|---|
+| Logo HTML del navbar y del footer | NITRICX (sin símbolo) | **NITRICX™** (™ pequeño) |
+| `public/images/brand/nitricx-logo.png` (JSON-LD `#logo`) | ® | **™** |
+| `app/icon1.png`, `app/icon2.png`, `app/apple-icon.png`, `app/favicon.ico` | ® | **Sin símbolo** (identidad intacta) |
+| `public/og-image.jpg` | ® ×4 | **™ ×4** |
+| `nitricx-{coconut,blue-raspberry,black-cherry,grape}-12-oz-can.png` | ® | **™** |
+| `nitricx-*-12-oz-can-flavor-label.png` (4) | ® en la lata y en la insignia | **™ en ambos** |
+| `nitricx-performance-drink-12-oz-can.png` | ® en la lata | **™** (S7® y Bluava® del póster, sin cambios) |
+| `video.mp4` / `video-poster.webp` | Sin símbolo legible | Sin cambios |
+| `nitricx-ppm-cover.webp`, PDF del PPM | Sin símbolo | Sin cambios (fuera de alcance) |
+
+**Pendientes de intervención manual** (no se tocaron, por instrucción o por falta de fuente):
+
+1. **Arte de producción de las latas físicas.** Las representaciones del sitio ya muestran ™, pero si el arte de impresión de la lata lleva ®, debe corregirse en el archivo original de diseño, que no está en el proyecto.
+2. **Archivos fuente** `source/{black,blueberry,coconut,grape}.png`: siguen con ®. No los usa el sitio. Deben corregirse si se vuelven a utilizar.
+3. **Archivos antiguos no usados** que se sirven públicamente con ®: `public/images/tree_cans.png` y `public/video_old.mp4`. Su retirada queda para el ticket de limpieza (§13.3).
+4. **Videos** (`video.mp4`, `final.mp4`): sin cambios. Se recomienda revisar el arte fuente si se producen nuevas versiones.
+5. Si se quiere un arte maestro con ™ para futuras exportaciones (redes sociales o impresos), lo ideal es pedir el archivo vectorial del logo al diseñador. Los PNG corregidos sirven para la web.
+
+### 14.6 Validación
+
+En una copia limpia fuera de OneDrive. Se comprobó con `cmp` que el código es idéntico al del repositorio.
+
+| Validación | Resultado |
+|---|---|
+| `npm run build` / `npx tsc --noEmit` / `npm run lint` | OK / 0 errores / 0 errores, 0 warnings |
+| Playwright (servidor limpio en el puerto 3102) | 133 superadas, 2 omitidas, 0 fallidas; la comprobación del sistema de archivos de `public/` también se superó → equivalente local: **134 superadas, 1 omitida, 0 fallidas** |
+| Docker candidato local (`127.0.0.1:3101`, imagen eliminada después) | **133 superadas, 2 omitidas, 0 fallidas**. El contenedor sirve la OG image corregida |
+| Regresiones TM-001 y DOC-001 | OK: no hay ® en el HTML, Credentials no cambia y el PPM y su SHA-256 tampoco |
+| `git diff --check` | OK |
+
+### 14.7 Evidencias (`evidence/SEO-002/branding/`)
+
+Las capturas «antes» se tomaron del build anterior y las «después», del build corregido. En las capturas de página, la parte roja es el antes y la verde, el después.
+
+| Archivo | Contenido |
+|---|---|
+| `brand-navbar-{en,es}-{desktop,mobile}.png` | Logo del navbar (la maquetación no cambia) |
+| `brand-footer-logo-{en,es}-{desktop,mobile}.png` | Logo del footer |
+| `brand-flavor-label-coconut-{en-desktop,en-mobile,es-desktop}.png` | Carrusel de sabores de la home: lata e insignia |
+| `brand-can-black-cherry-{en,es}-{desktop,mobile}.png` | Latas de la colección (Ingredients) |
+| `brand-performance-poster-{en-desktop,en-mobile,es-desktop}.png` | Póster de Performance |
+| `asset-*-zoom.png`, `asset-*-full.png`, `asset-favicon-ico-48.png` | Comparación ampliada de cada recurso, a la izquierda el original y a la derecha el corregido: latas, etiquetas, póster, OG, logo, iconos y favicon |
