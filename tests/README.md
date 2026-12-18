@@ -88,5 +88,8 @@ published file exists and matches its size and SHA-256: the build fails on purpo
 - `tests/seo/metadata.spec.ts`: About title, description, Open Graph, X, canonical, hreflang, headings,
   and the legal entity described as organized in Wyoming, without an unconfirmed company number.
 - `tests/seo/trademark.spec.ts`: no ®, "registered" or previous application number anywhere; Credentials
-  keeps the pending status, Serial No. 50255598 and the USPTO link; the simplified footer notice on every
-  page; NITRICX™ in the prominent mentions and never the mixed-case form with a symbol.
+  keeps the U.S. trademark application, Serial No. 50255598 and the USPTO link; the simplified footer notice
+  on every page; NITRICX™ in the prominent mentions and never the mixed-case form with a symbol.
+  TM-002: no page (sitemap URLs, Investors and Documents in EN/ES) stresses that the application is
+  pending; exact neutral texts on Home, Ingredients and Investors; S7® and Bluava® intact; the Investors
+  roadmap does not list the trademark milestone; the retired NitricX® assets return 404 and are not referenced.

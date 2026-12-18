@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { localizeHref } from "@/lib/i18n/config";
-import { TRADEMARK, TRADEMARK_DISPLAY } from "@/lib/trademark";
+import { TRADEMARK } from "@/lib/trademark";
 
 const content = {
   en: {
@@ -15,7 +15,7 @@ const content = {
       { icon: "🔬", title: "Clinically Researched", body: "The S7® Blend is backed by peer-reviewed, double-blind clinical research, not marketing copy." },
       { icon: "📋", title: "Full Label Disclosure", body: "Every ingredient listed with its exact dose. No 'proprietary blend' hiding underdosed actives." },
       { icon: "🌿", title: "Plant-Based Only", body: "Zero synthetic stimulants. Zero artificial colors or dyes. 100% plant-derived active ingredients." },
-      { icon: "✅", title: "Brand Protection", body: `A U.S. trademark application for ${TRADEMARK_DISPLAY} is pending before the USPTO (Serial No. ${TRADEMARK.serialNumber}).` },
+      { icon: "✅", title: "Brand Protection", body: `U.S. trademark application filed with the USPTO (Serial No. ${TRADEMARK.serialNumber}).` },
     ],
     waitlist: "Join the Waitlist →",
     performance: "See Performance Benefits",
@@ -29,7 +29,7 @@ const content = {
       { icon: "🔬", title: "Clínicamente Investigado", body: "El S7® Blend está respaldado por investigación clínica doble ciego y revisada por pares, no por textos de marketing." },
       { icon: "📋", title: "Etiqueta Completa", body: "Cada ingrediente listado con su dosis exacta. Sin \"mezclas patentadas\" que oculten activos subdosificados." },
       { icon: "🌿", title: "Solo a Base de Plantas", body: "Cero estimulantes sintéticos. Cero colorantes artificiales. 100% ingredientes activos de origen vegetal." },
-      { icon: "✅", title: "Protección de Marca", body: `La solicitud de registro de marca ${TRADEMARK_DISPLAY} se encuentra en trámite ante la USPTO (Solicitud N.º ${TRADEMARK.serialNumber}).` },
+      { icon: "✅", title: "Protección de Marca", body: `Solicitud de registro de marca presentada ante la USPTO (N.º ${TRADEMARK.serialNumber}).` },
     ],
     waitlist: "Únete a la Lista de Espera →",
     performance: "Ver Beneficios de Rendimiento",
