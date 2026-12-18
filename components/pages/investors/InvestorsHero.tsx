@@ -2,13 +2,14 @@
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { reveal } from "@/components/ui/reveal";
+import { TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
     eyebrow: "Investor Relations",
     titleA: "The next category",
     titleB: "leader is here.",
-    body: "NitricX enters a $24 billion global energy drink market with a clinically differentiated, plant-powered formula, a brand with a pending U.S. trademark application, and a full retail distribution pipeline already in development.",
+    body: `${TRADEMARK_DISPLAY} enters a $24 billion global energy drink market with a clinically differentiated, plant-powered formula, a brand with a pending U.S. trademark application, and a full retail distribution pipeline already in development.`,
     stats: [
       { value: "$24B", label: "Global Market Size" },
       { value: "10+", label: "Target Retail Chains" },
@@ -20,7 +21,7 @@ const content = {
     eyebrow: "Relación con Inversionistas",
     titleA: "El próximo líder",
     titleB: "de la categoría ya está aquí.",
-    body: "NitricX entra a un mercado global de bebidas energéticas de $24 mil millones con una fórmula a base de plantas clínicamente diferenciada, una marca con solicitud de registro en trámite en EE. UU. y una red completa de distribución minorista ya en desarrollo.",
+    body: `${TRADEMARK_DISPLAY} entra a un mercado global de bebidas energéticas de $24 mil millones con una fórmula a base de plantas clínicamente diferenciada, una marca con solicitud de registro en trámite en EE. UU. y una red completa de distribución minorista ya en desarrollo.`,
     stats: [
       { value: "$24B", label: "Tamaño del Mercado Global" },
       { value: "10+", label: "Cadenas Minoristas Objetivo" },

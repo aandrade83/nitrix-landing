@@ -29,8 +29,8 @@ test("brand name is visible in header and footer on every viewport", async ({ pa
   for (const lang of ["en", "es"]) {
     await page.goto(`/${lang}/ingredients`);
     const header = page.locator("header nav a").first();
-    await expect(header).toHaveText("NITRICX");
+    await expect(header).toHaveText("NITRICX™");
     await expect(header).toHaveAttribute("href", `/${lang}`);
-    await expect(page.locator("footer a").first()).toHaveText("NITRICX");
+    await expect(page.locator("footer a").first()).toHaveText("NITRICX™");
   }
 });

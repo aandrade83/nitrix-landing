@@ -66,3 +66,54 @@ test("Open Graph image is reachable and 1200×630-friendly", async () => {
   expect(parseHead(text).meta("og:image:width")).toBe("1200");
   expect(parseHead(text).meta("og:image:height")).toBe("630");
 });
+
+// SEO-002: About metadata names the founder; the brand comes first and appears once
+const ABOUT = {
+  en: {
+    title: "About NitricX | Giovanni Carlo Palumbo, Founder",
+    description: "Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
+  },
+  es: {
+    title: "Sobre NitricX | Giovanni Carlo Palumbo, fundador",
+    description: "Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
+  },
+} as const;
+
+for (const lang of ["en", "es"] as const) {
+  test(`About metadata, social cards, canonical and hreflang (${lang})`, async () => {
+    const url = `${PROD}/${lang}/about`;
+    const { res, text } = await getText(url);
+    expect(res.status).toBe(200);
+    const h = parseHead(text);
+    expect(h.title).toBe(ABOUT[lang].title);
+    expect(h.description).toBe(ABOUT[lang].description);
+    expect(h.meta("og:title")).toBe(ABOUT[lang].title);
+    expect(h.meta("og:description")).toBe(ABOUT[lang].description);
+    expect(h.meta("twitter:title")).toBe(ABOUT[lang].title);
+    expect(h.meta("twitter:description")).toBe(ABOUT[lang].description);
+    expect(h.meta("og:type")).toBe("website");
+    expect(h.meta("og:image")).toBe(`${PROD}/og-image.jpg`);
+    expect(h.canonical).toBe(url);
+    expect(h.hreflang).toEqual({ en: `${PROD}/en/about`, es: `${PROD}/es/about`, "x-default": `${PROD}/en/about` });
+    expect(h.robots).toMatch(/^index, follow/);
+
+    // Headings: the approved hero H1 stays; the founder section keeps its H2; the name is the
+    // caption of the portrait (figure/figcaption), and the bio names him and the legal entity
+    expect((text.match(/<h1[\s>]/g) ?? []).length).toBe(1);
+    expect(text).toMatch(/<figure[^>]*>[\s\S]*?<img[^>]*alt="Giovanni Carlo Palumbo[^"]*"[\s\S]*?<figcaption[^>]*>[\s\S]*?Giovanni Carlo Palumbo[\s\S]*?<\/figcaption>/);
+    expect(text).toContain("Palumbo Arosemena Holdings LLC");
+  });
+}
+
+// SEO-002: the LLC is described by its state of organization; the unconfirmed company number
+// is withdrawn until the official Wyoming registration number is confirmed
+for (const [lang, organized, banned] of [
+  ["en", "organized in Wyoming, United States", /Company No\.|307-667-1455|based in Wyoming/i],
+  ["es", "constituida en Wyoming, Estados Unidos", /Compañía No\.|307-667-1455|con sede en Wyoming/i],
+] as const) {
+  test(`About describes the legal entity accurately (${lang})`, async () => {
+    const { text } = await getText(`${PROD}/${lang}/about`);
+    expect(text.toLowerCase()).toContain(organized.toLowerCase());
+    expect(text.match(banned)?.[0]).toBeUndefined();
+  });
+}

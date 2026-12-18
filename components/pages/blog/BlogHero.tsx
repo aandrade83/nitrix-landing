@@ -1,17 +1,18 @@
 import type { Locale } from "@/lib/i18n/config";
+import { TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
     eyebrow: "The NitricX Blog",
     titleA: "Science. Performance.",
     titleB: "No Fluff.",
-    body: "Deep dives into the ingredients, mechanisms, and research behind NitricX. Written for athletes who want to understand what they're putting in their body.",
+    body: `Deep dives into the ingredients, mechanisms, and research behind ${TRADEMARK_DISPLAY}. Written for athletes who want to understand what they're putting in their body.`,
   },
   es: {
     eyebrow: "El Blog de NitricX",
     titleA: "Ciencia. Rendimiento.",
     titleB: "Sin Relleno.",
-    body: "Análisis a fondo de los ingredientes, mecanismos e investigación detrás de NitricX. Escrito para atletas que quieren entender lo que ponen en su cuerpo.",
+    body: `Análisis a fondo de los ingredientes, mecanismos e investigación detrás de ${TRADEMARK_DISPLAY}. Escrito para atletas que quieren entender lo que ponen en su cuerpo.`,
   },
 };
 

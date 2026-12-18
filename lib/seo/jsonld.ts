@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { absoluteUrl, BRAND, localizedPath, SITE_URL } from "./site";
-import { brandLogo, canImage, flavorKeys, flavorNames, type FlavorKey, type SiteImage } from "./images";
+import { FOUNDER, LEGAL_ENTITY } from "./entities";
+import { brandLogo, canImage, flavorKeys, founderImage, flavorNames, type FlavorKey, type SiteImage } from "./images";
 
 // Stable entity identifiers. They never change, so every page (and future
 // pages) point at the same Organization / WebSite / Brand nodes.
@@ -9,6 +10,8 @@ export const IDS = {
   website: `${SITE_URL}/#website`,
   brand: `${SITE_URL}/#brand`,
   founder: `${SITE_URL}/#founder`,
+  // SEO-002: the LLC that filed the NITRICX trademark application (lib/seo/entities.ts)
+  legalEntity: `${SITE_URL}/#legal-entity`,
   logo: `${SITE_URL}/#logo`,
 } as const;
 
@@ -21,11 +24,21 @@ export function serializeJsonLd(data: Json | Json[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+// Optional properties are emitted only when they hold confirmed values (no empty arrays)
+const listProp = (key: string, values: readonly string[]): Json => (values.length ? { [key]: [...values] } : {});
+
 /**
- * Site-wide graph: the NitricX organization/brand and the website.
- * Only facts visible on the site are used. Logo: the official badge (approved).
- * Deliberately omitted until verified and approved: social profiles (sameAs),
- * address, legal owner entity (parentOrganization).
+ * Site-wide graph: the NitricX organization/brand, the website, the founder and the legal
+ * entity that applied for the NITRICX trademark. Only facts visible on the site are used
+ * (the footer on every page names the trademark owner; About names the founder and the LLC).
+ * Logo: the official badge (approved).
+ *
+ * Entity model (SEO-002):
+ *   - #organization (NitricX, publisher of the site): brand → #brand, founder → #founder
+ *   - #legal-entity (Palumbo Arosemena Holdings LLC): brand → #brand, founder → #founder
+ *   - #founder (Person): worksFor → #legal-entity
+ * Deliberately omitted until verified and approved: social profiles (sameAs), addresses,
+ * corporate ownership between the two organizations (parentOrganization / subOrganization).
  */
 export function siteGraph(lang: Locale): Json {
   const description =
@@ -68,10 +81,26 @@ export function siteGraph(lang: Locale): Json {
       {
         "@type": "Person",
         "@id": IDS.founder,
-        name: "Giovanni Carlo Palumbo",
-        jobTitle: lang === "es" ? "Fundador y Director" : "Founder & Principal",
+        name: FOUNDER.name,
+        ...listProp("alternateName", FOUNDER.alternateNames),
+        jobTitle: FOUNDER.jobTitle[lang],
         url: absoluteUrl(localizedPath(lang, "/about")),
-        image: absoluteUrl("/images/about/giovanni-carlo-palumbo-founder-nitricx.png"),
+        image: absoluteUrl(founderImage.src),
+        worksFor: { "@id": IDS.legalEntity },
+        ...listProp("sameAs", FOUNDER.sameAs),
+      },
+      {
+        // Legal entity, kept apart from the commercial brand. `brand` = the brand it maintains
+        // (it applied for the NITRICX mark). No address: Wyoming is where it is organized,
+        // not a place of business, and no operating address has been confirmed for publication.
+        "@type": "Organization",
+        "@id": IDS.legalEntity,
+        name: LEGAL_ENTITY.legalName,
+        legalName: LEGAL_ENTITY.legalName,
+        description: LEGAL_ENTITY.description[lang],
+        brand: { "@id": IDS.brand },
+        founder: { "@id": IDS.founder },
+        ...listProp("sameAs", LEGAL_ENTITY.sameAs),
       },
       {
         "@type": "WebSite",
@@ -96,10 +125,13 @@ export function imageObject(img: SiteImage, lang: Locale, pagePath: string): Jso
     caption: img.alt[lang],
     name: img.alt[lang],
     inLanguage: inLanguage[lang],
-    creator: { "@id": IDS.organization },
+    // The founder portrait depicts the Person; its photographer is not known, so no creator
+    ...(img.category === "founder" ? { about: { "@id": IDS.founder } } : { creator: { "@id": IDS.organization } }),
     isPartOf: { "@id": `${absoluteUrl(localizedPath(lang, pagePath))}#webpage` },
   };
 }
+
+type Ref = { "@id": string };
 
 /** WebPage node for a localized route, with optional breadcrumbs and primary images */
 export function webPageGraph(opts: {
@@ -107,6 +139,14 @@ export function webPageGraph(opts: {
   path: string;
   name: string;
   description: string;
+  /** schema.org WebPage subtype (About: "AboutPage"). Default "WebPage". */
+  type?: "WebPage" | "AboutPage";
+  /** What the page is about. Default: the NitricX brand. */
+  about?: Ref | Ref[];
+  /** Primary entity described on the page */
+  mainEntity?: Ref;
+  /** Other entities named on the page */
+  mentions?: Ref[];
   breadcrumbs?: { name: string; path: string }[];
   images?: SiteImage[];
   extra?: Json[];
@@ -114,14 +154,16 @@ export function webPageGraph(opts: {
   const pageUrl = absoluteUrl(localizedPath(opts.lang, opts.path));
   const graph: Json[] = [
     {
-      "@type": "WebPage",
+      "@type": opts.type ?? "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: opts.name,
       description: opts.description,
       inLanguage: inLanguage[opts.lang],
       isPartOf: { "@id": IDS.website },
-      about: { "@id": IDS.brand },
+      about: opts.about ?? { "@id": IDS.brand },
+      ...(opts.mainEntity ? { mainEntity: opts.mainEntity } : {}),
+      ...(opts.mentions?.length ? { mentions: opts.mentions } : {}),
       ...(opts.images?.length ? { primaryImageOfPage: { "@id": `${absoluteUrl(opts.images[0].src)}` } } : {}),
       ...(opts.breadcrumbs ? { breadcrumb: { "@id": `${pageUrl}#breadcrumb` } } : {}),
     },

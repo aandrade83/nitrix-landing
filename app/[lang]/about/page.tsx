@@ -4,7 +4,7 @@ import FounderSection from "@/components/pages/about/FounderSection";
 import MissionSection from "@/components/pages/about/MissionSection";
 import { resolveLocale } from "@/lib/i18n/server";
 import JsonLd from "@/components/seo/JsonLd";
-import { webPageGraph } from "@/lib/seo/jsonld";
+import { IDS, webPageGraph } from "@/lib/seo/jsonld";
 import { staticPageMetadata } from "@/lib/seo/metadata";
 import { pageText } from "@/lib/seo/pages";
 import { founderImage } from "@/lib/seo/images";
@@ -21,6 +21,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     path: "/about",
     name: t.title,
     description: t.description,
+    // SEO-002: the page is about the NitricX organization; its main subject is the founder
+    type: "AboutPage",
+    about: { "@id": IDS.organization },
+    mainEntity: { "@id": IDS.founder },
+    mentions: [{ "@id": IDS.legalEntity }, { "@id": IDS.brand }],
     breadcrumbs: [
       { name: pageText.home[lang].crumb, path: "/" },
       { name: t.crumb, path: "/about" },

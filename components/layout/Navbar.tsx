@@ -13,6 +13,7 @@ import {
   switchLocalePath,
   type Locale,
 } from "@/lib/i18n/config";
+import { TRADEMARK } from "@/lib/trademark";
 
 const content = {
   en: {
@@ -140,6 +141,8 @@ export default function Navbar({ showDocuments = false }: { showDocuments?: bool
           {/* Logo */}
           <Link href={localizeHref(lang, "/")} className="text-xl font-extrabold tracking-[0.15em] text-white hover:text-crimson transition-colors duration-200" aria-label={t.home}>
             NITRIC<span className="text-crimson">X</span>
+            {/* Trademark symbol: small and discreet, top-aligned with the cap height; inherits colour and hover. The negative right margin cancels its width, so the header and footer layout does not move */}
+            <span className="relative -top-[0.85em] ml-[0.05em] -mr-[0.95em] text-[0.45em] font-medium tracking-normal">{TRADEMARK.symbol}</span>
           </Link>
 
           {/* Desktop nav */}

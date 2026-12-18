@@ -2,19 +2,20 @@
 
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { reveal } from "@/components/ui/reveal";
+import { TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
     eyebrow: "Full Label Transparency",
     titleA: "Nothing hidden.",
     titleB: "Everything declared.",
-    body: "NitricX contains 13 carefully selected ingredients, each chosen for a specific, documented purpose. No fillers. No proprietary blend cover-ups. Every dose shown exactly as it is.",
+    body: `${TRADEMARK_DISPLAY} contains 13 carefully selected ingredients, each chosen for a specific, documented purpose. No fillers. No proprietary blend cover-ups. Every dose shown exactly as it is.`,
   },
   es: {
     eyebrow: "Transparencia Total en la Etiqueta",
     titleA: "Nada oculto.",
     titleB: "Todo declarado.",
-    body: "NitricX contiene 13 ingredientes cuidadosamente seleccionados, cada uno elegido con un propósito específico y documentado. Sin rellenos. Sin mezclas patentadas que oculten nada. Cada dosis mostrada tal como es.",
+    body: `${TRADEMARK_DISPLAY} contiene 13 ingredientes cuidadosamente seleccionados, cada uno elegido con un propósito específico y documentado. Sin rellenos. Sin mezclas patentadas que oculten nada. Cada dosis mostrada tal como es.`,
   },
 };
 

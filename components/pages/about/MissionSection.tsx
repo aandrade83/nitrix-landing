@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { LEGAL_ENTITY } from "@/lib/seo/entities";
 
 const content = {
   en: {
@@ -22,7 +23,7 @@ const content = {
       },
     ],
     operatedUnder: "Operated under",
-    location: "Wyoming, United States · Company No. 307-667-1455",
+    location: "Organized in Wyoming, United States",
     entity: "Private holding and corporate strategy entity specializing in institutional investment, business development, and strategic consulting.",
   },
   es: {
@@ -46,7 +47,7 @@ const content = {
       },
     ],
     operatedUnder: "Operado por",
-    location: "Wyoming, Estados Unidos · Compañía No. 307-667-1455",
+    location: "Constituida en Wyoming, Estados Unidos",
     entity: "Entidad privada de holding y estrategia corporativa especializada en inversión institucional, desarrollo de negocios y consultoría estratégica.",
   },
 };
@@ -95,7 +96,7 @@ export default function MissionSection({ lang }: { lang: Locale }) {
               {t.operatedUnder}
             </p>
             <p className="text-white/70 font-semibold">
-              Palumbo Arosemena Holdings LLC
+              {LEGAL_ENTITY.legalName}
             </p>
             <p className="text-white/30 text-sm mt-0.5">
               {t.location}

@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { performanceHeroImage } from "@/lib/seo/images";
 import { reveal } from "@/components/ui/reveal";
+import { TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
     eyebrow: "Performance Science",
     titleA: "Your body.",
     titleB: "Unleashed.",
-    body: "NitricX works at the cellular level, elevating nitric oxide production, improving oxygen delivery, and priming your muscles for peak output. No synthetic stimulants. No shortcuts.",
+    body: `${TRADEMARK_DISPLAY} works at the cellular level, elevating nitric oxide production, improving oxygen delivery, and priming your muscles for peak output. No synthetic stimulants. No shortcuts.`,
     stats: [
       { value: "40%", label: "More Nitric Oxide*" },
       { value: "0", label: "Synthetic Stimulants" },
@@ -21,7 +22,7 @@ const content = {
     eyebrow: "Ciencia del Rendimiento",
     titleA: "Tu cuerpo.",
     titleB: "Liberado.",
-    body: "NitricX actúa a nivel celular, elevando la producción de óxido nítrico, mejorando el suministro de oxígeno y preparando tus músculos para el máximo rendimiento. Sin estimulantes sintéticos. Sin atajos.",
+    body: `${TRADEMARK_DISPLAY} actúa a nivel celular, elevando la producción de óxido nítrico, mejorando el suministro de oxígeno y preparando tus músculos para el máximo rendimiento. Sin estimulantes sintéticos. Sin atajos.`,
     stats: [
       { value: "40%", label: "Más Óxido Nítrico*" },
       { value: "0", label: "Estimulantes Sintéticos" },
