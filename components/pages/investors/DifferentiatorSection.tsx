@@ -19,7 +19,7 @@ const content = {
       { category: "Electrolyte Source", nitricx: "Evaporated coconut water", competition: "Synthetic sodium / potassium" },
       { category: "Sweetener", nitricx: "Bluava® organic agave", competition: "Sucralose / aspartame" },
       { category: "Target Positioning", nitricx: "Premium athletic performance", competition: "Mass market energy" },
-      { category: "IP Protection", nitricx: `USPTO trademark application No. ${TRADEMARK.serialNumber} (pending)`, competition: "Generic brand names" },
+      { category: "IP Protection", nitricx: `USPTO trademark application No. ${TRADEMARK.serialNumber}`, competition: "Generic brand names" },
     ],
   },
   es: {
@@ -36,7 +36,7 @@ const content = {
       { category: "Fuente de Electrolitos", nitricx: "Agua de coco evaporada", competition: "Sodio / potasio sintéticos" },
       { category: "Endulzante", nitricx: "Agave orgánico Bluava®", competition: "Sucralosa / aspartamo" },
       { category: "Posicionamiento", nitricx: "Rendimiento deportivo premium", competition: "Energía de mercado masivo" },
-      { category: "Protección de PI", nitricx: `Solicitud de marca USPTO N.º ${TRADEMARK.serialNumber} (en trámite)`, competition: "Marcas genéricas" },
+      { category: "Protección de PI", nitricx: `Solicitud de marca USPTO N.º ${TRADEMARK.serialNumber}`, competition: "Marcas genéricas" },
     ],
   },
 };

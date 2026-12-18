@@ -17,7 +17,6 @@ const content = {
         period: "2025 — Completed",
         title: "Foundation",
         items: [
-          "U.S. trademark application filed with the USPTO",
           "S7® licensing agreement secured with VDF FutureCeuticals",
           "Partnership established with Power Brands (Van Nuys, CA)",
           "Formulation finalized with Flavorman (Louisville, KY)",
@@ -73,7 +72,6 @@ const content = {
         period: "2025 — Completada",
         title: "Fundación",
         items: [
-          "Solicitud de marca presentada ante la USPTO",
           "Acuerdo de licencia S7® asegurado con VDF FutureCeuticals",
           "Alianza establecida con Power Brands (Van Nuys, CA)",
           "Formulación finalizada con Flavorman (Louisville, KY)",

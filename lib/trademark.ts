@@ -12,6 +12,11 @@ import type { Locale } from "@/lib/i18n/config";
  * `status`, `symbol` and the texts below (and add the registration number); every
  * component reads from here.
  *
+ * Public messaging (TM-002, founder request): use ™ without stressing that the application is
+ * pending. Public texts say "U.S. trademark application" / "application filed with the USPTO"
+ * and keep the serial number and the USPTO record link in Credentials. `status` stays "pending"
+ * because that is the real legal status; it is not shown as a commercial label.
+ *
  * Usage (SEO-002 trademark review): write TRADEMARK_DISPLAY ("NITRICX™") in prominent
  * commercial mentions: the home title, the first mention in each page introduction, the
  * footer notice, Credentials and legal lines. Running copy, URLs, alt text, identifiers and
@@ -41,7 +46,7 @@ export const trademarkLinkProps = {
 export const trademarkText: Record<
   Locale,
   {
-    /** Short status label */
+    /** Short label for the Credentials card (TM-002: neutral, no "pending") */
     status: string;
     /** "U.S. Application Serial No. 50255598" */
     serial: string;
@@ -49,22 +54,22 @@ export const trademarkText: Record<
     viewRecord: string;
     /** Footer notice (SEO-002: ownership only; the status and serial live in Credentials) */
     footer: string;
-    /** One-sentence legal statement on ownership and status */
+    /** Legal statement on ownership (TM-002: the pending-status sentence was removed) */
     legal: string;
   }
 > = {
   en: {
-    status: "Trademark Application Pending",
+    status: "U.S. Trademark Application",
     serial: `U.S. Application Serial No. ${TRADEMARK.serialNumber}`,
     viewRecord: "View official USPTO record",
     footer: `${TRADEMARK_DISPLAY} is a trademark of ${TRADEMARK.owner}.`,
-    legal: `${TRADEMARK_DISPLAY} is a trademark of ${TRADEMARK.owner}. U.S. trademark application Serial No. ${TRADEMARK.serialNumber} is pending before the United States Patent and Trademark Office.`,
+    legal: `${TRADEMARK_DISPLAY} is a trademark of ${TRADEMARK.owner}.`,
   },
   es: {
-    status: "Solicitud de registro de marca en trámite",
+    status: "Solicitud de registro de marca en EE. UU.",
     serial: `Solicitud de EE. UU. N.º ${TRADEMARK.serialNumber}`,
     viewRecord: "Consultar expediente oficial USPTO",
     footer: `${TRADEMARK_DISPLAY} es una marca comercial de ${TRADEMARK.owner}.`,
-    legal: `${TRADEMARK_DISPLAY} es una marca comercial de ${TRADEMARK.owner}. La solicitud de registro de marca en EE. UU. N.º ${TRADEMARK.serialNumber} se encuentra en trámite ante la Oficina de Patentes y Marcas de los Estados Unidos.`,
+    legal: `${TRADEMARK_DISPLAY} es una marca comercial de ${TRADEMARK.owner}.`,
   },
 };
