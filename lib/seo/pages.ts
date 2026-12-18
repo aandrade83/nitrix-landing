@@ -16,13 +16,13 @@ export interface PageText {
 export const pageText: Record<StaticPageKey, Record<Locale, PageText>> = {
   home: {
     en: {
-      title: "NitricX™ — Premium Natural Performance Drink",
+      title: "NITRICX™ — Premium Natural Performance Drink",
       description:
         "NitricX is a premium plant-powered pre-workout drink engineered for peak athletic performance. Built on the clinically researched S7® Blend. No synthetic stimulants.",
       crumb: "Home",
     },
     es: {
-      title: "NitricX™ — Bebida Premium de Rendimiento Natural",
+      title: "NITRICX™ — Bebida Premium de Rendimiento Natural",
       description:
         "NitricX es una bebida pre-entreno premium a base de plantas, diseñada para el máximo rendimiento deportivo. Creada sobre el S7® Blend, clínicamente investigado. Sin estimulantes sintéticos.",
       crumb: "Inicio",
@@ -58,15 +58,16 @@ export const pageText: Record<StaticPageKey, Record<Locale, PageText>> = {
   },
   about: {
     en: {
-      title: "About NitricX — The Mastermind Behind the Formula",
+      // SEO-002: founder name in the title; the brand stays first
+      title: "About NitricX | Giovanni Carlo Palumbo, Founder",
       description:
-        "NitricX was born from 25 years of expertise in business development, product innovation, and institutional strategy. Meet the founder behind the formula.",
+        "Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
       crumb: "About",
     },
     es: {
-      title: "Sobre NitricX — La Mente Maestra Detrás de la Fórmula",
+      title: "Sobre NitricX | Giovanni Carlo Palumbo, fundador",
       description:
-        "NitricX nació de 25 años de experiencia en desarrollo de negocios, innovación de productos y estrategia institucional. Conoce al fundador detrás de la fórmula.",
+        "Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
       crumb: "Nosotros",
     },
   },
@@ -119,11 +120,11 @@ export const pageText: Record<StaticPageKey, Record<Locale, PageText>> = {
 export const socialText: Partial<Record<StaticPageKey, Record<Locale, { title: string; description: string }>>> = {
   home: {
     en: {
-      title: "NitricX™ — Premium Natural Performance Drink",
+      title: "NITRICX™ — Premium Natural Performance Drink",
       description: "Plant-powered pre-workout engineered for peak athletic performance. Powered by the S7® Blend.",
     },
     es: {
-      title: "NitricX™ — Bebida Premium de Rendimiento Natural",
+      title: "NITRICX™ — Bebida Premium de Rendimiento Natural",
       description: "Pre-entreno a base de plantas diseñado para el máximo rendimiento deportivo. Impulsado por el S7® Blend.",
     },
   },
@@ -147,16 +148,7 @@ export const socialText: Partial<Record<StaticPageKey, Record<Locale, { title: s
       description: "Siete plantas. Seis ingredientes de apoyo. Una fórmula pre-entreno premium sin rellenos sintéticos.",
     },
   },
-  about: {
-    en: {
-      title: "About NitricX — The Mastermind Behind the Formula",
-      description: "25 years of global business expertise. One vision: a performance drink that actually works.",
-    },
-    es: {
-      title: "Sobre NitricX — La Mente Maestra Detrás de la Fórmula",
-      description: "25 años de experiencia empresarial global. Una visión: una bebida de rendimiento que realmente funciona.",
-    },
-  },
+  // about: no override since SEO-002 — Open Graph / X reuse the document title and description
   blog: {
     en: {
       title: "NitricX Blog — Science. Performance. No Fluff.",

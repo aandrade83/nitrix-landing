@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
-import { trademarkLinkProps, trademarkText } from "@/lib/trademark";
+import { trademarkText } from "@/lib/trademark";
 
 const content = {
   en: {
@@ -15,7 +15,6 @@ const content = {
     ],
     home: "NitricX home",
     rights: "All rights reserved.",
-    newTab: "(opens in a new tab)",
   },
   es: {
     links: [
@@ -29,7 +28,6 @@ const content = {
     ],
     home: "Inicio de NitricX",
     rights: "Todos los derechos reservados.",
-    newTab: "(se abre en una pestaña nueva)",
   },
 };
 
@@ -83,16 +81,10 @@ export default function Footer({ lang, showDocuments = false }: { lang: Locale; 
         </p>
       </div>
 
-      {/* Trademark status (data in lib/trademark.ts) */}
+      {/* Trademark notice (data in lib/trademark.ts). The application status, serial number and
+          USPTO record link are shown in Credentials (home) — SEO-002 simplified this line. */}
       <p className="max-w-7xl mx-auto mt-8 text-center md:text-left text-[11px] leading-relaxed tracking-wide text-zinc-600">
-        <span className="block sm:inline">{tm.footerStatus}</span>{" "}
-        <a
-          {...trademarkLinkProps}
-          className="underline decoration-zinc-700 underline-offset-4 hover:text-zinc-400 transition-colors duration-200"
-        >
-          {tm.footerSerial}
-          <span className="sr-only"> {t.newTab}</span>
-        </a>
+        {tm.footer}
       </p>
     </footer>
   );

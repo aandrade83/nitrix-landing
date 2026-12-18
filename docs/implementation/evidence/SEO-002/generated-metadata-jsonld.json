@@ -1,0 +1,954 @@
+{
+  "/en/about": {
+    "title": "About NitricX | Giovanni Carlo Palumbo, Founder",
+    "meta": [
+      "description: Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
+      "robots: index, follow",
+      "og:title: About NitricX | Giovanni Carlo Palumbo, Founder",
+      "og:description: Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
+      "og:url: https://www.nitricx.com/en/about",
+      "og:site_name: NitricX",
+      "og:locale: en_US",
+      "og:image: https://www.nitricx.com/og-image.jpg",
+      "og:image:width: 1200",
+      "og:image:height: 630",
+      "og:image:alt: NitricX natural performance drink — Coconut, Blue Raspberry, Black Cherry and Grape 12 oz cans",
+      "og:locale:alternate: es_ES",
+      "og:type: website",
+      "twitter:card: summary_large_image",
+      "twitter:title: About NitricX | Giovanni Carlo Palumbo, Founder",
+      "twitter:description: Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
+      "twitter:image: https://www.nitricx.com/og-image.jpg",
+      "twitter:image:alt: NitricX natural performance drink — Coconut, Blue Raspberry, Black Cherry and Grape 12 oz cans"
+    ],
+    "links": [
+      "<link rel=\"canonical\" href=\"https://www.nitricx.com/en/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://www.nitricx.com/en/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"es\" href=\"https://www.nitricx.com/es/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"https://www.nitricx.com/en/about\"/>"
+    ],
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#organization",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "description": "NitricX is a plant-powered natural performance drink built around the S7® Blend. 12 oz slim cans in four flavors.",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.nitricx.com/#logo",
+              "url": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "contentUrl": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "width": 239,
+              "height": 239,
+              "caption": "NitricX logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://www.nitricx.com/#brand",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "logo": {
+              "@id": "https://www.nitricx.com/#logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.nitricx.com/#founder",
+            "name": "Giovanni Carlo Palumbo",
+            "jobTitle": "Founder & Principal",
+            "url": "https://www.nitricx.com/en/about",
+            "image": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "worksFor": {
+              "@id": "https://www.nitricx.com/#legal-entity"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#legal-entity",
+            "name": "Palumbo Arosemena Holdings LLC",
+            "legalName": "Palumbo Arosemena Holdings LLC",
+            "description": "Limited liability company organized in Wyoming, United States. Applicant for U.S. trademark application Serial No. 50255598 for the NITRICX mark.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nitricx.com/#website",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "inLanguage": [
+              "en-US",
+              "es"
+            ],
+            "publisher": {
+              "@id": "https://www.nitricx.com/#organization"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://www.nitricx.com/en/about#webpage",
+            "url": "https://www.nitricx.com/en/about",
+            "name": "About NitricX | Giovanni Carlo Palumbo, Founder",
+            "description": "Meet Giovanni Carlo Palumbo, founder of NitricX, and discover the vision behind the functional sports beverage brand.",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/#website"
+            },
+            "about": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "mainEntity": {
+              "@id": "https://www.nitricx.com/#founder"
+            },
+            "mentions": [
+              {
+                "@id": "https://www.nitricx.com/#legal-entity"
+              },
+              {
+                "@id": "https://www.nitricx.com/#brand"
+              }
+            ],
+            "primaryImageOfPage": {
+              "@id": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
+            },
+            "breadcrumb": {
+              "@id": "https://www.nitricx.com/en/about#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.nitricx.com/en/about#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.nitricx.com/en"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About",
+                "item": "https://www.nitricx.com/en/about"
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "url": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "width": 1122,
+            "height": 1402,
+            "caption": "Giovanni Carlo Palumbo — Founder and Principal, NitricX",
+            "name": "Giovanni Carlo Palumbo — Founder and Principal, NitricX",
+            "inLanguage": "en-US",
+            "about": {
+              "@id": "https://www.nitricx.com/#founder"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en/about#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
+          }
+        ]
+      }
+    ]
+  },
+  "/es/about": {
+    "title": "Sobre NitricX | Giovanni Carlo Palumbo, fundador",
+    "meta": [
+      "description: Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
+      "robots: index, follow",
+      "og:title: Sobre NitricX | Giovanni Carlo Palumbo, fundador",
+      "og:description: Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
+      "og:url: https://www.nitricx.com/es/about",
+      "og:site_name: NitricX",
+      "og:locale: es_ES",
+      "og:image: https://www.nitricx.com/og-image.jpg",
+      "og:image:width: 1200",
+      "og:image:height: 630",
+      "og:image:alt: Bebida de rendimiento natural NitricX — latas de 12 oz de Coco, Frambuesa Azul, Cereza Negra y Uva",
+      "og:locale:alternate: en_US",
+      "og:type: website",
+      "twitter:card: summary_large_image",
+      "twitter:title: Sobre NitricX | Giovanni Carlo Palumbo, fundador",
+      "twitter:description: Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
+      "twitter:image: https://www.nitricx.com/og-image.jpg",
+      "twitter:image:alt: Bebida de rendimiento natural NitricX — latas de 12 oz de Coco, Frambuesa Azul, Cereza Negra y Uva"
+    ],
+    "links": [
+      "<link rel=\"canonical\" href=\"https://www.nitricx.com/es/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://www.nitricx.com/en/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"es\" href=\"https://www.nitricx.com/es/about\"/>",
+      "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"https://www.nitricx.com/en/about\"/>"
+    ],
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#organization",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "description": "NitricX es una bebida de rendimiento natural a base de plantas, creada en torno al S7® Blend. Latas slim de 12 oz en cuatro sabores.",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.nitricx.com/#logo",
+              "url": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "contentUrl": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "width": 239,
+              "height": 239,
+              "caption": "Logotipo de NitricX"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://www.nitricx.com/#brand",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "logo": {
+              "@id": "https://www.nitricx.com/#logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.nitricx.com/#founder",
+            "name": "Giovanni Carlo Palumbo",
+            "jobTitle": "Fundador y Director",
+            "url": "https://www.nitricx.com/es/about",
+            "image": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "worksFor": {
+              "@id": "https://www.nitricx.com/#legal-entity"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#legal-entity",
+            "name": "Palumbo Arosemena Holdings LLC",
+            "legalName": "Palumbo Arosemena Holdings LLC",
+            "description": "Sociedad de responsabilidad limitada constituida en Wyoming, Estados Unidos. Solicitante de la marca NITRICX ante la USPTO (solicitud N.º 50255598).",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nitricx.com/#website",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "inLanguage": [
+              "en-US",
+              "es"
+            ],
+            "publisher": {
+              "@id": "https://www.nitricx.com/#organization"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://www.nitricx.com/es/about#webpage",
+            "url": "https://www.nitricx.com/es/about",
+            "name": "Sobre NitricX | Giovanni Carlo Palumbo, fundador",
+            "description": "Conoce a Giovanni Carlo Palumbo, fundador de NitricX, y descubre la visión detrás de la marca de bebidas deportivas funcionales.",
+            "inLanguage": "es",
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/#website"
+            },
+            "about": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "mainEntity": {
+              "@id": "https://www.nitricx.com/#founder"
+            },
+            "mentions": [
+              {
+                "@id": "https://www.nitricx.com/#legal-entity"
+              },
+              {
+                "@id": "https://www.nitricx.com/#brand"
+              }
+            ],
+            "primaryImageOfPage": {
+              "@id": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
+            },
+            "breadcrumb": {
+              "@id": "https://www.nitricx.com/es/about#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.nitricx.com/es/about#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio",
+                "item": "https://www.nitricx.com/es"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Nosotros",
+                "item": "https://www.nitricx.com/es/about"
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "url": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "width": 1122,
+            "height": 1402,
+            "caption": "Giovanni Carlo Palumbo — Fundador y Director, NitricX",
+            "name": "Giovanni Carlo Palumbo — Fundador y Director, NitricX",
+            "inLanguage": "es",
+            "about": {
+              "@id": "https://www.nitricx.com/#founder"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es/about#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
+          }
+        ]
+      }
+    ]
+  },
+  "/en": {
+    "title": "NITRICX™ — Premium Natural Performance Drink",
+    "meta": [
+      "description: NitricX is a premium plant-powered pre-workout drink engineered for peak athletic performance. Built on the clinically researched S7® Blend. No synthetic stimulants.",
+      "robots: index, follow",
+      "og:title: NITRICX™ — Premium Natural Performance Drink",
+      "og:description: Plant-powered pre-workout engineered for peak athletic performance. Powered by the S7® Blend.",
+      "og:url: https://www.nitricx.com/en",
+      "og:site_name: NitricX",
+      "og:locale: en_US",
+      "og:image: https://www.nitricx.com/og-image.jpg",
+      "og:image:width: 1200",
+      "og:image:height: 630",
+      "og:image:alt: NitricX natural performance drink — Coconut, Blue Raspberry, Black Cherry and Grape 12 oz cans",
+      "og:locale:alternate: es_ES",
+      "og:type: website",
+      "twitter:card: summary_large_image",
+      "twitter:title: NITRICX™ — Premium Natural Performance Drink",
+      "twitter:description: Plant-powered pre-workout engineered for peak athletic performance. Powered by the S7® Blend.",
+      "twitter:image: https://www.nitricx.com/og-image.jpg",
+      "twitter:image:alt: NitricX natural performance drink — Coconut, Blue Raspberry, Black Cherry and Grape 12 oz cans"
+    ],
+    "links": [
+      "<link rel=\"canonical\" href=\"https://www.nitricx.com/en\"/>",
+      "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://www.nitricx.com/en\"/>",
+      "<link rel=\"alternate\" hrefLang=\"es\" href=\"https://www.nitricx.com/es\"/>",
+      "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"https://www.nitricx.com/en\"/>"
+    ],
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#organization",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "description": "NitricX is a plant-powered natural performance drink built around the S7® Blend. 12 oz slim cans in four flavors.",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.nitricx.com/#logo",
+              "url": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "contentUrl": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "width": 239,
+              "height": 239,
+              "caption": "NitricX logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://www.nitricx.com/#brand",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "logo": {
+              "@id": "https://www.nitricx.com/#logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.nitricx.com/#founder",
+            "name": "Giovanni Carlo Palumbo",
+            "jobTitle": "Founder & Principal",
+            "url": "https://www.nitricx.com/en/about",
+            "image": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "worksFor": {
+              "@id": "https://www.nitricx.com/#legal-entity"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#legal-entity",
+            "name": "Palumbo Arosemena Holdings LLC",
+            "legalName": "Palumbo Arosemena Holdings LLC",
+            "description": "Limited liability company organized in Wyoming, United States. Applicant for U.S. trademark application Serial No. 50255598 for the NITRICX mark.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nitricx.com/#website",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "inLanguage": [
+              "en-US",
+              "es"
+            ],
+            "publisher": {
+              "@id": "https://www.nitricx.com/#organization"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.nitricx.com/en#webpage",
+            "url": "https://www.nitricx.com/en",
+            "name": "NITRICX™ — Premium Natural Performance Drink",
+            "description": "NitricX is a premium plant-powered pre-workout drink engineered for peak athletic performance. Built on the clinically researched S7® Blend. No synthetic stimulants.",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/#website"
+            },
+            "about": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png"
+            }
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+            "width": 1067,
+            "height": 1376,
+            "caption": "NitricX Coconut natural performance drink, 12 oz can",
+            "name": "NitricX Coconut natural performance drink, 12 oz can",
+            "inLanguage": "en-US",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+            "width": 967,
+            "height": 1359,
+            "caption": "NitricX Blue Raspberry natural performance drink, 12 oz can",
+            "name": "NitricX Blue Raspberry natural performance drink, 12 oz can",
+            "inLanguage": "en-US",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+            "width": 1010,
+            "height": 1375,
+            "caption": "NitricX Black Cherry natural performance drink, 12 oz can",
+            "name": "NitricX Black Cherry natural performance drink, 12 oz can",
+            "inLanguage": "en-US",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+            "width": 1035,
+            "height": 1371,
+            "caption": "NitricX Grape natural performance drink, 12 oz can",
+            "name": "NitricX Grape natural performance drink, 12 oz can",
+            "inLanguage": "en-US",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png",
+            "url": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png",
+            "width": 1187,
+            "height": 1325,
+            "caption": "The seven S7® plant ingredients: green coffee bean, green tea, turmeric, tart cherry, blueberry, broccoli and kale",
+            "name": "The seven S7® plant ingredients: green coffee bean, green tea, turmeric, tart cherry, blueberry, broccoli and kale",
+            "inLanguage": "en-US",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/en#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-coconut",
+            "name": "NitricX Coconut",
+            "description": "Natural energy. Tropical mindset. 12 oz slim can. Carbonated. No artificial dyes. No synthetic caffeine. Evaporated coconut water. Bluava® agave. The S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-blue-raspberry",
+            "name": "NitricX Blue Raspberry",
+            "description": "Bold flavor. Clean activation. 12 oz slim can. Carbonated. No artificial dyes. No synthetic caffeine. Evaporated coconut water. Bluava® agave. The S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-black-cherry",
+            "name": "NitricX Black Cherry",
+            "description": "Rich flavor. Real performance. 12 oz slim can. Carbonated. No artificial dyes. No synthetic caffeine. Evaporated coconut water. Bluava® agave. The S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-grape",
+            "name": "NitricX Grape",
+            "description": "Smooth energy. Elevated focus. 12 oz slim can. Carbonated. No artificial dyes. No synthetic caffeine. Evaporated coconut water. Bluava® agave. The S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          }
+        ]
+      }
+    ]
+  },
+  "/es": {
+    "title": "NITRICX™ — Bebida Premium de Rendimiento Natural",
+    "meta": [
+      "description: NitricX es una bebida pre-entreno premium a base de plantas, diseñada para el máximo rendimiento deportivo. Creada sobre el S7® Blend, clínicamente investigado. Sin estimulantes sintéticos.",
+      "robots: index, follow",
+      "og:title: NITRICX™ — Bebida Premium de Rendimiento Natural",
+      "og:description: Pre-entreno a base de plantas diseñado para el máximo rendimiento deportivo. Impulsado por el S7® Blend.",
+      "og:url: https://www.nitricx.com/es",
+      "og:site_name: NitricX",
+      "og:locale: es_ES",
+      "og:image: https://www.nitricx.com/og-image.jpg",
+      "og:image:width: 1200",
+      "og:image:height: 630",
+      "og:image:alt: Bebida de rendimiento natural NitricX — latas de 12 oz de Coco, Frambuesa Azul, Cereza Negra y Uva",
+      "og:locale:alternate: en_US",
+      "og:type: website",
+      "twitter:card: summary_large_image",
+      "twitter:title: NITRICX™ — Bebida Premium de Rendimiento Natural",
+      "twitter:description: Pre-entreno a base de plantas diseñado para el máximo rendimiento deportivo. Impulsado por el S7® Blend.",
+      "twitter:image: https://www.nitricx.com/og-image.jpg",
+      "twitter:image:alt: Bebida de rendimiento natural NitricX — latas de 12 oz de Coco, Frambuesa Azul, Cereza Negra y Uva"
+    ],
+    "links": [
+      "<link rel=\"canonical\" href=\"https://www.nitricx.com/es\"/>",
+      "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://www.nitricx.com/en\"/>",
+      "<link rel=\"alternate\" hrefLang=\"es\" href=\"https://www.nitricx.com/es\"/>",
+      "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"https://www.nitricx.com/en\"/>"
+    ],
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#organization",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "description": "NitricX es una bebida de rendimiento natural a base de plantas, creada en torno al S7® Blend. Latas slim de 12 oz en cuatro sabores.",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.nitricx.com/#logo",
+              "url": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "contentUrl": "https://www.nitricx.com/images/brand/nitricx-logo.png",
+              "width": 239,
+              "height": 239,
+              "caption": "Logotipo de NitricX"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://www.nitricx.com/#brand",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "logo": {
+              "@id": "https://www.nitricx.com/#logo"
+            },
+            "image": "https://www.nitricx.com/og-image.jpg"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.nitricx.com/#founder",
+            "name": "Giovanni Carlo Palumbo",
+            "jobTitle": "Fundador y Director",
+            "url": "https://www.nitricx.com/es/about",
+            "image": "https://www.nitricx.com/images/about/giovanni-carlo-palumbo-founder-nitricx.png",
+            "worksFor": {
+              "@id": "https://www.nitricx.com/#legal-entity"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.nitricx.com/#legal-entity",
+            "name": "Palumbo Arosemena Holdings LLC",
+            "legalName": "Palumbo Arosemena Holdings LLC",
+            "description": "Sociedad de responsabilidad limitada constituida en Wyoming, Estados Unidos. Solicitante de la marca NITRICX ante la USPTO (solicitud N.º 50255598).",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "founder": {
+              "@id": "https://www.nitricx.com/#founder"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nitricx.com/#website",
+            "name": "NitricX",
+            "alternateName": [
+              "Nitricx",
+              "Nitric X",
+              "NITRIC X"
+            ],
+            "url": "https://www.nitricx.com/",
+            "inLanguage": [
+              "en-US",
+              "es"
+            ],
+            "publisher": {
+              "@id": "https://www.nitricx.com/#organization"
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.nitricx.com/es#webpage",
+            "url": "https://www.nitricx.com/es",
+            "name": "NITRICX™ — Bebida Premium de Rendimiento Natural",
+            "description": "NitricX es una bebida pre-entreno premium a base de plantas, diseñada para el máximo rendimiento deportivo. Creada sobre el S7® Blend, clínicamente investigado. Sin estimulantes sintéticos.",
+            "inLanguage": "es",
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/#website"
+            },
+            "about": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png"
+            }
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+            "width": 1067,
+            "height": 1376,
+            "caption": "Bebida de rendimiento natural NitricX sabor Coco, lata de 12 oz",
+            "name": "Bebida de rendimiento natural NitricX sabor Coco, lata de 12 oz",
+            "inLanguage": "es",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+            "width": 967,
+            "height": 1359,
+            "caption": "Bebida de rendimiento natural NitricX sabor Frambuesa Azul, lata de 12 oz",
+            "name": "Bebida de rendimiento natural NitricX sabor Frambuesa Azul, lata de 12 oz",
+            "inLanguage": "es",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+            "width": 1010,
+            "height": 1375,
+            "caption": "Bebida de rendimiento natural NitricX sabor Cereza Negra, lata de 12 oz",
+            "name": "Bebida de rendimiento natural NitricX sabor Cereza Negra, lata de 12 oz",
+            "inLanguage": "es",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+            "url": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+            "width": 1035,
+            "height": 1371,
+            "caption": "Bebida de rendimiento natural NitricX sabor Uva, lata de 12 oz",
+            "name": "Bebida de rendimiento natural NitricX sabor Uva, lata de 12 oz",
+            "inLanguage": "es",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png",
+            "url": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png",
+            "width": 1187,
+            "height": 1325,
+            "caption": "Los siete ingredientes vegetales del S7®: grano de café verde, té verde, cúrcuma, cereza ácida, arándano, brócoli y kale",
+            "name": "Los siete ingredientes vegetales del S7®: grano de café verde, té verde, cúrcuma, cereza ácida, arándano, brócoli y kale",
+            "inLanguage": "es",
+            "creator": {
+              "@id": "https://www.nitricx.com/#organization"
+            },
+            "isPartOf": {
+              "@id": "https://www.nitricx.com/es#webpage"
+            },
+            "@id": "https://www.nitricx.com/images/ingredients/nitricx-s7-plant-based-blend-ingredients.png"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-coconut",
+            "name": "NitricX Coco",
+            "description": "Energía natural. Mentalidad tropical. Lata slim de 12 oz. Carbonatada. Sin colorantes artificiales. Sin cafeína sintética. Agua de coco evaporada. Agave Bluava®. El S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-coconut-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-blue-raspberry",
+            "name": "NitricX Frambuesa Azul",
+            "description": "Sabor intenso. Activación limpia. Lata slim de 12 oz. Carbonatada. Sin colorantes artificiales. Sin cafeína sintética. Agua de coco evaporada. Agave Bluava®. El S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-blue-raspberry-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-black-cherry",
+            "name": "NitricX Cereza Negra",
+            "description": "Sabor profundo. Rendimiento real. Lata slim de 12 oz. Carbonatada. Sin colorantes artificiales. Sin cafeína sintética. Agua de coco evaporada. Agave Bluava®. El S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-black-cherry-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.nitricx.com/#product-grape",
+            "name": "NitricX Uva",
+            "description": "Energía suave. Enfoque elevado. Lata slim de 12 oz. Carbonatada. Sin colorantes artificiales. Sin cafeína sintética. Agua de coco evaporada. Agave Bluava®. El S7® Blend.",
+            "brand": {
+              "@id": "https://www.nitricx.com/#brand"
+            },
+            "image": [
+              "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can-flavor-label.png",
+              "https://www.nitricx.com/images/products/nitricx-grape-12-oz-can.png"
+            ],
+            "size": "12 oz"
+          }
+        ]
+      }
+    ]
+  }
+}

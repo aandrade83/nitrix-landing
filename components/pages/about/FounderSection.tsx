@@ -1,20 +1,21 @@
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
+import { FOUNDER, LEGAL_ENTITY } from "@/lib/seo/entities";
+import { founderImage } from "@/lib/seo/images";
+import { TRADEMARK_DISPLAY } from "@/lib/trademark";
 
 const content = {
   en: {
-    photoAlt: "Giovanni Carlo Palumbo — Founder and Principal, NitricX",
-    role: "Founder & Principal",
     eyebrow: "The Mastermind",
     titleA: "25 Years of Building",
     titleB: "What Others Can't.",
     bio: {
       a: "Giovanni Carlo Palumbo is the Founder and Principal of",
-      b: "a private holding and corporate strategy entity based in Wyoming, United States. With over",
+      b: "a private holding and corporate strategy entity organized in Wyoming, United States. With over",
       years: "25 years of expertise",
       c: "spanning institutional investment, product development, and global business strategy, Giovanni brings an unmatched breadth of knowledge to every venture he leads.",
     },
-    vision: "NitricX is not just a product, it is the result of decades of pattern recognition, market intelligence, and a conviction that a truly superior performance drink was still waiting to be built. Giovanni knows the formula works. He built it that way.",
+    vision: `${TRADEMARK_DISPLAY} is not just a product, it is the result of decades of pattern recognition, market intelligence, and a conviction that a truly superior performance drink was still waiting to be built. Giovanni knows the formula works. He built it that way.`,
     expertiseLabel: "Areas of Expertise",
     expertise: [
       "IPO & Private Placements",
@@ -27,18 +28,16 @@ const content = {
     ],
   },
   es: {
-    photoAlt: "Giovanni Carlo Palumbo — Fundador y Director, NitricX",
-    role: "Fundador y Director",
     eyebrow: "La Mente Maestra",
     titleA: "25 Años Construyendo",
     titleB: "Lo Que Otros No Pueden.",
     bio: {
       a: "Giovanni Carlo Palumbo es el Fundador y Director de",
-      b: "una entidad privada de holding y estrategia corporativa con sede en Wyoming, Estados Unidos. Con más de",
+      b: "una entidad privada de holding y estrategia corporativa constituida en Wyoming, Estados Unidos. Con más de",
       years: "25 años de experiencia",
       c: "en inversión institucional, desarrollo de productos y estrategia empresarial global, Giovanni aporta una amplitud de conocimiento inigualable a cada proyecto que lidera.",
     },
-    vision: "NitricX no es solo un producto; es el resultado de décadas de reconocimiento de patrones, inteligencia de mercado y la convicción de que una bebida de rendimiento verdaderamente superior aún estaba por crearse. Giovanni sabe que la fórmula funciona. Así la construyó.",
+    vision: `${TRADEMARK_DISPLAY} no es solo un producto; es el resultado de décadas de reconocimiento de patrones, inteligencia de mercado y la convicción de que una bebida de rendimiento verdaderamente superior aún estaba por crearse. Giovanni sabe que la fórmula funciona. Así la construyó.`,
     expertiseLabel: "Áreas de Experiencia",
     expertise: [
       "Salidas a Bolsa y Colocaciones Privadas",
@@ -69,10 +68,11 @@ export default function FounderSection({ lang }: { lang: Locale }) {
                   "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(225,10,30,0.12) 0%, transparent 70%)",
               }}
             />
-            <div className="relative aspect-[3/4] max-w-sm mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-white/10">
+            {/* figure + figcaption tie the name plate to the portrait (no visual change) */}
+            <figure className="relative aspect-[3/4] max-w-sm mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-white/10">
               <Image
-                src="/images/about/giovanni-carlo-palumbo-founder-nitricx.png"
-                alt={t.photoAlt}
+                src={founderImage.src}
+                alt={founderImage.alt[lang]}
                 fill
                 sizes="(max-width: 1024px) 384px, 50vw"
                 className="object-cover object-top"
@@ -88,15 +88,15 @@ export default function FounderSection({ lang }: { lang: Locale }) {
                 aria-hidden="true"
               />
               {/* Name plate */}
-              <div className="absolute bottom-6 left-6 right-6">
+              <figcaption className="absolute bottom-6 left-6 right-6">
                 <p className="text-white font-bold text-xl tracking-tight">
-                  Giovanni Carlo Palumbo
+                  {FOUNDER.name}
                 </p>
                 <p className="text-crimson text-sm tracking-wider mt-0.5 uppercase font-medium">
-                  {t.role}
+                  {FOUNDER.jobTitle[lang]}
                 </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Content */}
@@ -112,7 +112,7 @@ export default function FounderSection({ lang }: { lang: Locale }) {
             <p className="text-white/60 text-lg leading-relaxed mb-6">
               {t.bio.a}{" "}
               <span className="text-white font-medium">
-                Palumbo Arosemena Holdings LLC
+                {LEGAL_ENTITY.legalName}
               </span>{" "}
               {t.bio.b}{" "}
               <span className="text-white font-medium">{t.bio.years}</span>{" "}
